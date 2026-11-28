@@ -12,19 +12,27 @@ class Kos extends Model
     protected $fillable = [
         'user_id',
         'nama_kos',
+        'deskripsi_singkat',
         'deskripsi',
         'nomor_telepon',
         'harga',
         'lokasi',
         'jumlah_kamar',
+        'kamar_tersedia',
         'kategori',
         'foto',
+        'fasilitas',
+        'aturan',
+        'kamar_mandi',
+        'periode_sewa',
     ];
 
     protected function casts(): array
     {
         return [
             'foto' => 'array',
+            'fasilitas' => 'array',
+            'aturan' => 'array',
             'harga' => 'decimal:2',
         ];
     }

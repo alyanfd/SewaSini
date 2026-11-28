@@ -22,35 +22,30 @@
     <link rel="stylesheet" href="{{ asset('assets/lib/lightbox/css/lightbox.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/lib/owlcarousel/assets/owl.carousel.min.css') }}">
 
-    <!-- Template Stylesheet -->
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
-
-    <!-- Custom CSS SewaSini -->
     <link rel="stylesheet" href="{{ asset('assets/css/sewasini.css') }}">
 </head>
 
 <body>
 
-    <!-- Spinner Start -->
+    <!-- Spinner -->
     <div id="spinner" class="show w-100 vh-100 bg-white position-fixed translate-middle top-50 start-50 d-flex align-items-center justify-content-center">
         <div class="spinner-grow text-primary" role="status"></div>
     </div>
-    <!-- Spinner End -->
 
-    <!-- Navbar Pemilik Kos -->
+    <!-- NAVBAR -->
     <div class="container-fluid fixed-top bg-white shadow-sm">
         <div class="container px-0">
 
             <nav class="navbar navbar-expand navbar-light bg-white py-3">
 
-                <!-- Logo SewaSini -->
+                <!-- Logo -->
                 <a href="{{ url('/home-pemilik') }}" class="navbar-brand">
                     <h1 class="m-0 d-flex align-items-center"
                         style="color: #75452F; font-weight: 700;">
-
                         <i class="fas fa-home me-2" style="color: #8FB99A;"></i>
                         SewaSini
-
                     </h1>
                 </a>
 
@@ -63,21 +58,17 @@
                             Home
                         </a>
 
-                        <a href="#tentang" class="nav-item nav-link">
-                            Tentang Kami
-                        </a>
+                        <a href="{{ url('/tentang-kami') }}" class="nav-item nav-link">Tentang Kami</a>
 
-                        <a href="#daftar-kos" class="nav-item nav-link">
+                        <a href="{{ route('kos.public') }}" class="nav-item nav-link">
                             Daftar Kos
                         </a>
 
-                        <a href="#kontak" class="nav-item nav-link">
-                            Kontak
-                        </a>
+                        <a href="{{ url('/kontak') }}" class="nav-item nav-link">Kontak</a>
 
                     </div>
 
-                    <!-- Profil Pemilik Kos -->
+                    <!-- Profil Pemilik -->
                     <div class="dropdown">
 
                         <button class="btn d-flex align-items-center gap-2 rounded-pill px-3"
@@ -87,40 +78,38 @@
                             style="background-color: #EAF3EC; border: 1px solid #8FB99A; color: #75452F;">
 
                             <i class="fas fa-user-circle" style="font-size: 23px;"></i>
-
-                            <span>Pemilik Kos</span>
-
+                            <span>{{ auth()->user()->name ?? 'Pemilik Kos' }}</span>
                             <i class="fas fa-chevron-down" style="font-size: 11px;"></i>
 
                         </button>
 
-                        <!-- Menu Dropdown -->
                         <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2"
                             style="min-width: 190px; border-radius: 12px;">
 
                             <li>
-                                <a class="dropdown-item py-2" href="/edit-profile">
+                                <a class="dropdown-item py-2" href="{{ route('profile.edit') }}">
                                     <i class="fas fa-user-edit me-2" style="color: #8FB99A;"></i>
                                     Edit Profil
                                 </a>
                             </li>
 
                             <li>
-                                <a class="dropdown-item py-2" href="/kos-saya">
+                                <a class="dropdown-item py-2" href="{{ route('kos.index') }}">
                                     <i class="fas fa-house-user me-2" style="color: #8FB99A;"></i>
                                     Kos Saya
                                 </a>
                             </li>
 
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
+                            <li><hr class="dropdown-divider"></li>
 
                             <li>
-                                <a class="dropdown-item py-2 text-danger" href="{{ url('/logout') }}">
-                                    <i class="fas fa-sign-out-alt me-2"></i>
-                                    Logout
-                                </a>
+                                <form action="{{ route('logout') }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item py-2 text-danger">
+                                        <i class="fas fa-sign-out-alt me-2"></i>
+                                        Logout
+                                    </button>
+                                </form>
                             </li>
 
                         </ul>
@@ -133,15 +122,15 @@
 
         </div>
     </div>
-    <!-- Navbar End -->
+    <!-- NAVBAR END -->
 
 
-    <!-- Hero SewaSini Start -->
+    <!-- HERO -->
     <section class="sewasini-hero">
         <div class="container">
+
             <div class="row align-items-center">
 
-                <!-- Bagian Kiri -->
                 <div class="col-lg-7">
                     <div class="hero-content">
 
@@ -161,7 +150,7 @@
                             yang sesuai dengan keinginanmu bersama SewaSini.
                         </p>
 
-                        <a href="#daftar-kos" class="btn btn-sewasini">
+                        <a href="{{ route('kos.public') }}" class="btn btn-sewasini">
                             Cari Kos Sekarang
                             <i class="fas fa-arrow-right ms-2"></i>
                         </a>
@@ -169,7 +158,6 @@
                     </div>
                 </div>
 
-                <!-- Bagian Kanan -->
                 <div class="col-lg-5">
                     <div class="hero-illustration">
 
@@ -231,22 +219,24 @@
                     </div>
 
                     <div class="col-lg-2">
-                        <button type="button" class="btn btn-sewasini w-100">
+                        <a href="{{ route('kos.public') }}" class="btn btn-sewasini w-100">
                             Cari Kos
-                        </button>
+                        </a>
                     </div>
 
                 </div>
+
             </div>
 
         </div>
     </section>
-    <!-- Hero SewaSini End -->
+    <!-- HERO END -->
 
 
-    <!-- Keunggulan SewaSini Start -->
+    <!-- KEUNGGULAN -->
     <div class="container-fluid py-5">
         <div class="container">
+
             <div class="row g-4">
 
                 <div class="col-md-6 col-lg-3">
@@ -302,12 +292,13 @@
                 </div>
 
             </div>
+
         </div>
     </div>
-    <!-- Keunggulan SewaSini End -->
+    <!-- KEUNGGULAN END -->
 
 
-    <!-- Rekomendasi Kos Start -->
+    <!-- REKOMENDASI KOS -->
     <section class="container-fluid kos-section py-5">
         <div class="container py-4">
 
@@ -354,7 +345,9 @@
                                     <small>/ bulan</small>
                                 </div>
 
-                                <a href="#" class="btn-detail">Lihat Detail</a>
+                                <a href="{{ route('kos.public') }}" class="btn-detail">
+                                    Lihat Detail
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -392,7 +385,9 @@
                                     <small>/ bulan</small>
                                 </div>
 
-                                <a href="#" class="btn-detail">Lihat Detail</a>
+                                <a href="{{ route('kos.public') }}" class="btn-detail">
+                                    Lihat Detail
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -430,7 +425,9 @@
                                     <small>/ bulan</small>
                                 </div>
 
-                                <a href="#" class="btn-detail">Lihat Detail</a>
+                                <a href="{{ route('kos.public') }}" class="btn-detail">
+                                    Lihat Detail
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -468,7 +465,9 @@
                                     <small>/ bulan</small>
                                 </div>
 
-                                <a href="#" class="btn-detail">Lihat Detail</a>
+                                <a href="{{ route('kos.public') }}" class="btn-detail">
+                                    Lihat Detail
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -477,7 +476,7 @@
             </div>
 
             <div class="text-center mt-5">
-                <a href="#daftar-kos" class="btn-more-kos">
+                <a href="{{ route('kos.public') }}" class="btn-more-kos">
                     Lihat Lebih Banyak
                     <i class="fas fa-arrow-right ms-2"></i>
                 </a>
@@ -485,12 +484,13 @@
 
         </div>
     </section>
-    <!-- Rekomendasi Kos End -->
+    <!-- REKOMENDASI KOS END -->
 
 
-    <!-- Tentang Kami Start -->
+    <!-- TENTANG KAMI -->
     <div class="container-fluid py-5" id="tentang">
         <div class="container py-5">
+
             <div class="row align-items-center g-5">
 
                 <div class="col-lg-5">
@@ -521,6 +521,7 @@
                     </p>
 
                     <div class="row g-3 mb-4">
+
                         <div class="col-sm-6">
                             <div class="about-point">
                                 <i class="fas fa-check-circle"></i>
@@ -548,20 +549,23 @@
                                 Ulasan penghuni
                             </div>
                         </div>
+
                     </div>
 
-                    <a href="#daftar-kos" class="btn btn-sewasini">
+                    <a href="{{ route('kos.public') }}" class="btn btn-sewasini">
                         Temukan Kos
                     </a>
+
                 </div>
 
             </div>
+
         </div>
     </div>
-    <!-- Tentang Kami End -->
+    <!-- TENTANG KAMI END -->
 
 
-    <!-- Ulasan Penghuni Start -->
+    <!-- ULASAN PENGHUNI -->
     <div class="container-fluid py-5" id="ulasan">
         <div class="container py-5">
 
@@ -616,18 +620,22 @@
                 </div>
 
             </div>
+
         </div>
     </div>
-    <!-- Ulasan Penghuni End -->
+    <!-- ULASAN PENGHUNI END -->
 
 
-    <!-- Footer SewaSini Start -->
+    <!-- FOOTER -->
     <div class="container-fluid sewasini-footer" id="kontak">
+
         <div class="container">
+
             <div class="row footer-main align-items-center">
 
                 <!-- Logo dan Sosial Media -->
                 <div class="col-lg-3 col-md-6 footer-brand">
+
                     <h2 class="footer-logo">
                         <i class="fas fa-house-user"></i> SewaSini
                     </h2>
@@ -639,20 +647,25 @@
                         <a href="#"><i class="fab fa-youtube"></i></a>
                         <a href="#"><i class="fab fa-tiktok"></i></a>
                     </div>
+
                 </div>
 
                 <!-- Navigasi -->
                 <div class="col-lg-2 col-md-6 footer-navigation">
+
                     <h6>Navigasi</h6>
+
                     <a href="{{ url('/home-pemilik') }}">Beranda</a>
                     <a href="#tentang">Tentang Kami</a>
-                    <a href="#daftar-kos">Daftar Kos</a>
-                    <a href="#daftar-kos">List Kos</a>
+                    <a href="{{ route('kos.public') }}">Daftar Kos</a>
+                    <a href="{{ route('kos.public') }}">List Kos</a>
                     <a href="#kontak">Kontak</a>
+
                 </div>
 
                 <!-- Kontak -->
                 <div class="col-lg-3 col-md-6 footer-contact">
+
                     <h6>Kontak Kami</h6>
 
                     <p>
@@ -669,10 +682,12 @@
                         <i class="fas fa-map-marker-alt"></i>
                         Pekanbaru, Riau
                     </p>
+
                 </div>
 
                 <!-- Ilustrasi Rumah -->
                 <div class="col-lg-4 col-md-6 footer-illustration">
+
                     <div class="footer-landscape">
                         <div class="footer-sun"></div>
                         <div class="footer-house">
@@ -683,17 +698,20 @@
                         <i class="fas fa-star footer-star star-one"></i>
                         <i class="fas fa-star footer-star star-two"></i>
                     </div>
+
                 </div>
 
             </div>
+
         </div>
 
         <!-- Copyright -->
         <div class="footer-copyright">
             <p>© 2026 SewaSini. Semua hak dilindungi.</p>
         </div>
+
     </div>
-    <!-- Footer SewaSini End -->
+    <!-- FOOTER END -->
 
 
     <!-- Back to Top -->

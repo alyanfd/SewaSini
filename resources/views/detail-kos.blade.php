@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail {{ $kos['nama'] }} - SewaSini</title>
+    <title>Detail {{ $kos->nama_kos }} - SewaSini</title>
 
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
@@ -16,6 +16,17 @@
 
 <body class="detail-kos-page">
 
+    @php
+        $fotoKos = $kos->foto ?? [];
+        $fasilitasKos = $kos->fasilitas ?? [];
+        $aturanKos = $kos->aturan ?? [];
+
+        $fotoUtama = is_array($fotoKos) ? ($fotoKos[0] ?? null) : null;
+        $jumlahKamarTersedia = (int) ($kos->kamar_tersedia ?? 0);
+        $jumlahUlasan = 0;
+        $rating = 0;
+    @endphp
+
     <!-- NAVBAR -->
     <div class="container-fluid fixed-top bg-white shadow-sm">
         <div class="container px-0">
@@ -24,8 +35,7 @@
                 <a href="{{ url('/') }}" class="navbar-brand">
                     <h1 class="m-0 d-flex align-items-center"
                         style="color: #75452F; font-weight: 700;">
-                        <i class="fas fa-home me-2"
-                            style="color: #8FB99A;"></i>
+                        <i class="fas fa-home me-2" style="color: #8FB99A;"></i>
                         SewaSini
                     </h1>
                 </a>
@@ -67,33 +77,45 @@
                 <i class="fas fa-chevron-right"></i>
                 <a href="{{ url('/daftar-kos') }}">Daftar Kos</a>
                 <i class="fas fa-chevron-right"></i>
-                <span>{{ $kos['nama'] }}</span>
+                <span>{{ $kos->nama_kos }}</span>
             </div>
 
 
             <!-- JUDUL DAN RATING -->
             <div class="detail-heading">
                 <div>
-                    <h2>{{ $kos['nama'] }}</h2>
+                    <h2>{{ $kos->nama_kos }}</h2>
 
                     <p>
                         <i class="fas fa-location-dot"></i>
-                        {{ $kos['alamat'] }}
+                        {{ $kos->lokasi }}
                     </p>
                 </div>
 
                 <div class="detail-rating">
                     <i class="fas fa-star"></i>
-                    <strong>{{ $kos['rating'] }}</strong>
-                    <span>({{ $kos['jumlah_ulasan'] }} ulasan)</span>
+                    <strong>{{ number_format($rating, 1) }}</strong>
+                    <span>({{ $jumlahUlasan }} ulasan)</span>
                 </div>
             </div>
 
 
             <!-- FOTO KOS -->
             <div class="detail-image-wrapper">
-                <img src="{{ asset('assets/img/' . $kos['gambar']) }}"
-                    alt="{{ $kos['nama'] }}">
+
+                @if ($fotoUtama)
+                    <img src="{{ asset('storage/' . $fotoUtama) }}"
+                        alt="{{ $kos->nama_kos }}">
+                @else
+                    <div class="d-flex align-items-center justify-content-center"
+                        style="min-height: 300px; background-color: #EAF3EC; color: #75452F;">
+                        <div class="text-center">
+                            <i class="fas fa-house fa-3x mb-3"></i>
+                            <p>Foto kos belum tersedia.</p>
+                        </div>
+                    </div>
+                @endif
+
             </div>
 
 
@@ -108,7 +130,7 @@
                         <h4>Informasi Kos</h4>
 
                         <p class="detail-description">
-                            {{ $kos['deskripsi'] }}
+                            {{ $kos->deskripsi }}
                         </p>
 
                         <div class="detail-info-grid">
@@ -117,7 +139,7 @@
                                 <i class="fas fa-house"></i>
                                 <div>
                                     <span>Jenis Kos</span>
-                                    <strong>{{ $kos['jenis'] }}</strong>
+                                    <strong>{{ ucfirst($kos->kategori) }}</strong>
                                 </div>
                             </div>
 
@@ -125,7 +147,7 @@
                                 <i class="fas fa-bath"></i>
                                 <div>
                                     <span>Kamar Mandi</span>
-                                    <strong>{{ $kos['kamar_mandi'] }}</strong>
+                                    <strong>{{ $kos->kamar_mandi }}</strong>
                                 </div>
                             </div>
 
@@ -133,15 +155,15 @@
                                 <i class="fas fa-calendar"></i>
                                 <div>
                                     <span>Periode Sewa</span>
-                                    <strong>{{ $kos['periode'] }}</strong>
+                                    <strong>{{ ucfirst($kos->periode_sewa) }}</strong>
                                 </div>
                             </div>
 
                             <div class="detail-info-item">
-                                <i class="fas fa-location-dot"></i>
+                                <i class="fas fa-bed"></i>
                                 <div>
-                                    <span>Lokasi</span>
-                                    <strong>{{ $kos['lokasi'] }}</strong>
+                                    <span>Jumlah Kamar</span>
+                                    <strong>{{ $kos->jumlah_kamar }} kamar</strong>
                                 </div>
                             </div>
 
@@ -152,12 +174,16 @@
                         <h4>Fasilitas Kos</h4>
 
                         <div class="detail-facilities">
-                            @foreach ($kos['fasilitas'] as $fasilitas)
+
+                            @forelse ($fasilitasKos as $fasilitas)
                                 <div class="facility-item">
                                     <i class="fas fa-check-circle"></i>
                                     {{ $fasilitas }}
                                 </div>
-                            @endforeach
+                            @empty
+                                <p>Informasi fasilitas belum tersedia.</p>
+                            @endforelse
+
                         </div>
 
                         <hr>
@@ -165,9 +191,13 @@
                         <h4>Aturan Kos</h4>
 
                         <ul class="detail-rules">
-                            @foreach ($kos['aturan'] as $aturan)
+
+                            @forelse ($aturanKos as $aturan)
                                 <li>{{ $aturan }}</li>
-                            @endforeach
+                            @empty
+                                <li>Informasi aturan kos belum tersedia.</li>
+                            @endforelse
+
                         </ul>
 
                     </div>
@@ -183,29 +213,33 @@
                         <span class="rent-label">Harga Sewa</span>
 
                         <h3>
-                            Rp{{ number_format($kos['harga'], 0, ',', '.') }}
-                            <small>/ {{ strtolower($kos['periode']) }}</small>
+                            Rp{{ number_format($kos->harga, 0, ',', '.') }}
+                            <small>/ {{ strtolower($kos->periode_sewa) }}</small>
                         </h3>
 
                         <div class="rent-availability">
 
-                            @if ($kos['kamar_tersedia'])
+                            @if ($jumlahKamarTersedia > 0)
+
                                 <span class="availability-available">
                                     <i class="fas fa-circle-check"></i>
-                                    Tersedia {{ $kos['jumlah_kamar'] }} kamar
+                                    Tersedia {{ $jumlahKamarTersedia }} kamar
                                 </span>
+
                             @else
+
                                 <span class="availability-full">
                                     <i class="fas fa-circle-xmark"></i>
                                     Kos Penuh
                                 </span>
+
                             @endif
 
                         </div>
 
-                        @if ($kos['kamar_tersedia'])
+                        @if ($jumlahKamarTersedia > 0)
 
-                            <a href="{{ url('/ajukan-sewa/kos-harvia') }}"
+                            <a href="{{ url('/login') }}"
                                 class="btn btn-ajukan-sewa">
                                 Ajukan Sewa
                             </a>
@@ -246,45 +280,13 @@
 
                     <div class="review-total">
                         <i class="fas fa-star"></i>
-                        {{ $kos['rating'] }} / 5
+                        {{ number_format($rating, 1) }} / 5
                     </div>
                 </div>
 
-
                 <div class="review-list">
 
-                    @foreach ($kos['ulasan'] as $ulasan)
-
-                        <div class="review-card">
-
-                            <div class="review-user">
-                                <div class="review-avatar">
-                                    {{ strtoupper(substr($ulasan['nama'], 0, 1)) }}
-                                </div>
-
-                                <div>
-                                    <strong>{{ $ulasan['nama'] }}</strong>
-                                    <span>{{ $ulasan['tanggal'] }}</span>
-                                </div>
-                            </div>
-
-                            <div class="review-stars">
-                                @for ($i = 1; $i <= 5; $i++)
-                                    @if ($i <= $ulasan['rating'])
-                                        <i class="fas fa-star"></i>
-                                    @else
-                                        <i class="far fa-star"></i>
-                                    @endif
-                                @endfor
-                            </div>
-
-                            <p class="review-comment">
-                                {{ $ulasan['komentar'] }}
-                            </p>
-
-                        </div>
-
-                    @endforeach
+                    <p>Belum ada ulasan untuk kos ini.</p>
 
                 </div>
 
@@ -318,6 +320,7 @@
                         <i class="fas fa-home"></i>
                         SewaSini
                     </h3>
+
                     <p>
                         Temukan kos yang nyaman dan sesuai dengan kebutuhanmu.
                     </p>

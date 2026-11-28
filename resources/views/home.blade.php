@@ -66,17 +66,13 @@
                                 Home
                             </a>
 
-                            <a href="#tentang" class="nav-item nav-link">
-                                Tentang Kami
-                            </a>
+                            <a href="{{ url('/tentang-kami') }}" class="nav-item nav-link">Tentang Kami</a>
 
                             <a href="{{ url('/daftar-kos') }}" class="nav-item nav-link">
                                 Daftar Kos
                             </a>
 
-                            <a href="#kontak" class="nav-item nav-link">
-                                Kontak
-                            </a>
+                            <a href="{{ url('/kontak') }}" class="nav-item nav-link">Kontak</a>
 
                         </div>
 

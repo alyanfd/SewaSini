@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class KosController extends Controller
 {
-    // Menampilkan halaman Kos Saya
+    // Menampilkan halaman Kelola Kos
     public function index()
     {
         $user = Auth::user();
@@ -19,7 +19,42 @@ class KosController extends Controller
                   ->latest()
                   ->get();
 
-        return view('kos-saya', compact('kos'));
+        $tampilkanForm = false;
+
+        return view('kos-saya', compact('kos', 'tampilkanForm'));
+    }
+
+    // Menampilkan halaman Form Pendaftaran Kos
+    // Menampilkan halaman Form Pendaftaran Kos
+public function create()
+{
+    $user = Auth::user();
+
+    abort_unless($user->jenis_akun === 'pemilik', 403);
+
+    $kos = Kos::where('user_id', $user->id)
+              ->latest()
+              ->get();
+
+    $tampilkanForm = true;
+
+    return view('kos-saya', compact('kos', 'tampilkanForm'));
+}
+
+    // Menampilkan semua kos pada halaman publik
+    public function daftar()
+    {
+        $kos = Kos::latest()->paginate(6);
+
+        return view('daftar-kos', compact('kos'));
+    }
+
+    // Menampilkan detail kos
+    public function show($id)
+    {
+        $kos = Kos::findOrFail($id);
+
+        return view('detail-kos', compact('kos'));
     }
 
     // Menyimpan pendaftaran kos
@@ -31,52 +66,51 @@ class KosController extends Controller
 
         $validated = $request->validate([
             'nama_kos' => 'required|string|max:255',
+            'deskripsi_singkat' => 'required|string',
             'deskripsi' => 'required|string',
             'nomor_telepon' => 'required|string|max:20',
             'harga' => 'required|numeric|min:1',
             'lokasi' => 'required|string',
             'jumlah_kamar' => 'required|integer|min:1',
+            'kamar_tersedia' => 'required|integer|min:0|lte:jumlah_kamar',
             'kategori' => 'required|in:campur,putra,putri',
+            'kamar_mandi' => 'required|in:Dalam,Luar',
+            'periode_sewa' => 'required|in:bulanan,tahunan',
             'foto' => 'required|array|min:1|max:6',
             'foto.*' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
-        ], [
-            'nama_kos.required' => 'Nama kos wajib diisi.',
-            'deskripsi.required' => 'Deskripsi kos wajib diisi.',
-            'nomor_telepon.required' => 'Nomor telepon wajib diisi.',
-            'harga.required' => 'Harga sewa wajib diisi.',
-            'harga.numeric' => 'Harga harus berupa angka.',
-            'harga.min' => 'Harga harus lebih dari 0.',
-            'lokasi.required' => 'Lokasi kos wajib diisi.',
-            'jumlah_kamar.required' => 'Jumlah kamar wajib diisi.',
-            'jumlah_kamar.integer' => 'Jumlah kamar harus berupa angka.',
-            'jumlah_kamar.min' => 'Jumlah kamar minimal 1.',
-            'kategori.required' => 'Silakan pilih kategori kos.',
-            'foto.required' => 'Minimal unggah 1 foto kos.',
-            'foto.min' => 'Minimal unggah 1 foto kos.',
-            'foto.max' => 'Maksimal unggah 6 foto kos.',
-            'foto.*.image' => 'File yang diunggah harus berupa gambar.',
-            'foto.*.mimes' => 'Format foto harus JPG, JPEG, PNG, atau WEBP.',
-            'foto.*.max' => 'Ukuran setiap foto maksimal 5 MB.',
+            'fasilitas' => 'nullable|array',
+            'fasilitas.*' => 'string',
+            'aturan' => 'required|string',
         ]);
 
-        // Simpan foto ke penyimpanan Laravel
+        // Simpan foto
         $fotoPaths = [];
 
         foreach ($request->file('foto') as $foto) {
             $fotoPaths[] = $foto->store('foto-kos', 'public');
         }
 
-        // Simpan data kos ke database
+        // Ubah aturan dari teks menjadi array per baris
+        $aturan = array_values(array_filter(
+            array_map('trim', preg_split('/\r\n|\r|\n/', $validated['aturan']))
+        ));
+
         Kos::create([
             'user_id' => $user->id,
             'nama_kos' => $validated['nama_kos'],
+            'deskripsi_singkat' => $validated['deskripsi_singkat'],
             'deskripsi' => $validated['deskripsi'],
             'nomor_telepon' => $validated['nomor_telepon'],
             'harga' => $validated['harga'],
             'lokasi' => $validated['lokasi'],
             'jumlah_kamar' => $validated['jumlah_kamar'],
+            'kamar_tersedia' => $validated['kamar_tersedia'],
             'kategori' => $validated['kategori'],
+            'kamar_mandi' => $validated['kamar_mandi'],
+            'periode_sewa' => $validated['periode_sewa'],
             'foto' => $fotoPaths,
+            'fasilitas' => $validated['fasilitas'] ?? [],
+            'aturan' => $aturan,
         ]);
 
         return redirect()
