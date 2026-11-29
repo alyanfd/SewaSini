@@ -1,20 +1,24 @@
 
 <?php
 
+use App\Http\Controllers\PengajuanSewaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\KosController;
 use App\Http\Controllers\PemilikDashboardController;
 
+
 // ===============================
 // HALAMAN PUBLIK
 // ===============================
 
+// Home
 Route::get('/', function () {
     return view('home');
 })->name('home.public');
 
+// Daftar Akun
 Route::get('/daftar-akun', function () {
     return view('daftar-akun');
 });
@@ -22,24 +26,47 @@ Route::get('/daftar-akun', function () {
 Route::post('/daftar-akun', [AuthController::class, 'register'])
     ->name('register');
 
+// Login
 Route::get('/login', function () {
     return view('login');
-});
+})->name('login');
 
+Route::post('/login', [AuthController::class, 'login'])
+    ->name('login.process');
+
+// Home Pemilik
 Route::get('/home-pemilik', function () {
     return view('home-pemilik');
 })->name('home.pemilik');
 
+// Tentang Kami
+Route::get('/tentang-kami', function () {
+    return view('tentang-kami');
+})->name('tentang.kami');
+
+// Kontak
+Route::get('/kontak', function () {
+    return view('kontak');
+})->name('kontak');
+
+// Daftar Kos Publik
+Route::get('/daftar-kos', [KosController::class, 'daftar'])
+    ->name('kos.public');
+
+// Detail Kos
+Route::get('/detail-kos/{id}', [KosController::class, 'show'])
+    ->name('kos.show');
+
 
 // ===============================
-// HALAMAN KHUSUS PEMILIK KOS
+// HALAMAN KHUSUS PENGGUNA LOGIN
 // ===============================
 
 Route::middleware('auth')->group(function () {
 
     // Dashboard Pemilik
     Route::get('/dashboard-pemilik', [PemilikDashboardController::class, 'index'])
-        ->name('dashboard.pemilik');
+    ->name('dashboard.pemilik');
 
     // Edit Profil
     Route::get('/edit-profile', [ProfileController::class, 'edit'])
@@ -48,37 +75,38 @@ Route::middleware('auth')->group(function () {
     Route::put('/edit-profile', [ProfileController::class, 'update'])
         ->name('profile.update');
 
-    // Halaman Kos Saya
+    // Kos Saya
     Route::get('/kos-saya', [KosController::class, 'index'])
         ->name('kos.index');
 
-    // Halaman Form Daftarkan Kos
+    // Form Daftarkan Kos
     Route::get('/daftarkan-kos', [KosController::class, 'create'])
         ->name('kos.create');
 
-    // Proses Simpan Kos
+    // Simpan Kos
     Route::post('/kos-saya/tambah', [KosController::class, 'store'])
         ->name('kos.store');
+    // Kembali ke detail kos untuk menulis ulasan
+    Route::get('/detail-kos/{id}/tulis-ulasan', function ($id) {
+        $kos = \App\Models\Kos::findOrFail($id);
+
+        return redirect()->route('kos.show', $kos->id)
+            ->with('buka_form_ulasan', true)
+            ->withFragment('form-ulasan');
+    })->name('ulasan.create');
+    // PENGAJUAN SEWA
+    Route::get('/pengajuan-sewa/{id}', [PengajuanSewaController::class, 'create'])
+        ->name('pengajuan.create');
+
+    Route::post('/pengajuan-sewa/{id}', [PengajuanSewaController::class, 'store'])
+        ->name('pengajuan.store');
+
 });
 
-// Logout
+
+// ===============================
+// LOGOUT
+// ===============================
+
 Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
-// HALAMAN PUBLIK DAFTAR KOS
-Route::get('/daftar-kos', [KosController::class, 'daftar'])
-    ->name('kos.public');
-
-Route::get('/detail-kos/{id}', [KosController::class, 'show'])
-    ->name('kos.show');
-Route::get('/daftar-kos', [KosController::class, 'daftar'])
-    ->name('kos.public');
-
-Route::get('/detail-kos/{id}', [KosController::class, 'show'])
-    ->name('kos.show');
-Route::get('/tentang-kami', function () {
-    return view('tentang-kami');
-})->name('tentang.kami');
-
-Route::get('/kontak', function () {
-    return view('kontak');
-})->name('kontak');

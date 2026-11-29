@@ -3744,6 +3744,10 @@ body {
    HALAMAN TENTANG KAMI
 ===================================== */
 
+/* =====================================
+   HALAMAN TENTANG KAMI
+===================================== */
+
 .tentang-kami-page {
     background-color: #ffffff;
     color: #555555;
@@ -3817,7 +3821,7 @@ body {
 
 .about-illustration {
     min-height: 350px;
-    background: linear-gradient(135deg, #EAF3EC, #D7E9DA);
+    background: linear-gradient(135deg, #EAF3EC, #D7E9DA); /* cadangan jika foto gagal dimuat */
     border-radius: 25px;
     display: flex;
     flex-direction: column;
@@ -3828,7 +3832,31 @@ body {
     text-align: center;
 }
 
+/* Foto latar */
+.about-illustration-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* Overlay */
+.about-illustration-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.15) 0%,
+        rgba(0, 0, 0, 0.60) 100%
+    );
+    z-index: 1;
+}
+
 .about-illustration-icon {
+    position: relative;
+    z-index: 2;
     width: 105px;
     height: 105px;
     border-radius: 50%;
@@ -3839,40 +3867,29 @@ body {
     justify-content: center;
     font-size: 48px;
     margin-bottom: 20px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.about-illustration-text {
+    position: relative;
+    z-index: 2;
 }
 
 .about-illustration-text span {
-    color: #777777;
+    color: rgba(255, 255, 255, 0.9);
 }
 
 .about-illustration-text h2 {
-    color: #75452F;
+    color: #ffffff;
     font-size: 36px;
     font-weight: 700;
     margin: 5px 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
 .about-illustration-text p {
-    color: #777777;
+    color: rgba(255, 255, 255, 0.9);
     margin: 0;
-}
-
-.about-decoration-key {
-    position: absolute;
-    right: 45px;
-    top: 40px;
-    color: rgba(117, 69, 47, 0.15);
-    font-size: 40px;
-    transform: rotate(-35deg);
-}
-
-.about-decoration-heart {
-    position: absolute;
-    left: 45px;
-    bottom: 40px;
-    color: rgba(143, 185, 154, 0.35);
-    font-size: 38px;
 }
 
 .about-section-title {
@@ -4005,8 +4022,29 @@ body {
 /* CARA KERJA */
 
 .about-how-it-works {
+    position: relative;
+    overflow: hidden;
     padding: 85px 0;
-    background-color: #F8FAF8;
+    background-color: #F8FAF8; /* warna dasar, foto menyatu di atasnya */
+}
+
+/* Foto latar: pudar dan agak blur */
+.about-how-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.25;            /* makin kecil = makin pudar */
+    filter: blur(3px);        /* makin besar = makin buram */
+    transform: scale(1.05);   /* menutup tepi yang ikut blur */
+    z-index: 0;
+}
+
+/* Isi section di atas foto */
+.about-how-it-works .container {
+    position: relative;
+    z-index: 1;
 }
 
 .about-step-card {
@@ -4165,7 +4203,6 @@ body {
         font-size: 26px;
     }
 }
-
 /* =====================================
    HALAMAN KONTAK SEWASINI
 ===================================== */
@@ -4526,4 +4563,1003 @@ textarea.contact-input {
 .contact-decoration {
     z-index: 1;
     color: rgba(255, 255, 255, 0.35);
+}
+/* HALAMAN PENGAJUAN SEWA */
+.pengajuan-sewa-page {
+    background: #f7faf7;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+.pengajuan-back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #75452F;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.pengajuan-back:hover {
+    color: #8FB99A;
+}
+
+.pengajuan-container {
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.pengajuan-header {
+    margin-bottom: 25px;
+}
+
+.pengajuan-header h2 {
+    color: #75452F;
+    font-weight: 700;
+}
+
+.pengajuan-header p {
+    color: #777;
+}
+
+.pengajuan-kos-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    margin-bottom: 30px;
+    background: #EAF3EC;
+    border-radius: 12px;
+}
+
+.pengajuan-kos-info img {
+    width: 120px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.pengajuan-kos-info h4 {
+    color: #75452F;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.pengajuan-kos-info p {
+    color: #777;
+    margin-bottom: 7px;
+}
+
+.pengajuan-kos-info strong {
+    color: #75452F;
+}
+
+.pengajuan-section-title {
+    color: #75452F;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.pengajuan-container .form-label {
+    font-weight: 600;
+}
+
+.pengajuan-container .form-control,
+.pengajuan-container .form-select {
+    padding: 11px 13px;
+    border-radius: 8px;
+}
+
+.pengajuan-container .form-control:focus,
+.pengajuan-container .form-select:focus {
+    border-color: #8FB99A;
+    box-shadow: 0 0 0 0.2rem rgba(143, 185, 154, 0.2);
+}
+
+.pengajuan-note {
+    padding: 13px;
+    margin-bottom: 20px;
+    background: #EAF3EC;
+    color: #56765D;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.btn-kirim-pengajuan {
+    width: 100%;
+    padding: 12px;
+    background: #75452F;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-kirim-pengajuan:hover {
+    background: #603823;
+    color: #fff;
+}
+
+@media (max-width: 576px) {
+    .pengajuan-container {
+        padding: 22px;
+    }
+
+    .pengajuan-kos-info {
+        align-items: flex-start;
+    }
+
+    .pengajuan-kos-info img {
+        width: 95px;
+        height: 90px;
+    }
+}
+
+
+/* =====================================
+   HALAMAN PENGAJUAN SEWA - DESKTOP
+===================================== */
+
+/* =========================================
+   HALAMAN PENGAJUAN SEWA - FULL SCREEN
+========================================= */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+.pengajuan-modern-page {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    font-family: 'Roboto', sans-serif;
+    color: #555;
+}
+
+/* =========================================
+   WRAPPER - TANPA CARD
+========================================= */
+
+.pengajuan-wrapper {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER DIHILANGKAN */
+
+.pengajuan-topbar {
+    display: none;
+}
+
+/* =========================================
+   MAIN LAYOUT FULL SCREEN
+========================================= */
+
+.pengajuan-main {
+    width: 100%;
+    min-height: 100vh;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 42.3% 57.7%;
+}
+
+/* =========================================
+   PANEL FOTO KOS - SISI KIRI
+========================================= */
+
+.pengajuan-info-panel {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 30px 34px;
+    background: #75452F;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.pengajuan-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pengajuan-info-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(65, 37, 25, 0.48) 0%,
+        rgba(83, 47, 31, 0.55) 45%,
+        rgba(83, 47, 31, 0.96) 100%
+    );
+}
+
+.pengajuan-info-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* LABEL FOTO */
+
+.pengajuan-photo-label {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 9px 17px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 30px;
+    font-size: 14px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.10);
+}
+
+/* INFORMASI KOS */
+
+.pengajuan-kos-detail {
+    margin-top: auto;
+}
+
+.pengajuan-small-title {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.pengajuan-kos-detail h1 {
+    color: #fff;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 13px;
+    line-height: 1.3;
+}
+
+.pengajuan-location {
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+.pengajuan-location i {
+    margin-right: 8px;
+    color: #b8d5bf;
+}
+
+/* INFORMASI HARGA */
+
+.pengajuan-price-detail {
+    border-top: 1px solid rgba(255, 255, 255, 0.4);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.pengajuan-price-detail div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pengajuan-price-detail span {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+}
+
+.pengajuan-price-detail strong {
+    color: #fff;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* =========================================
+   PANEL FORM - SISI KANAN
+========================================= */
+
+.pengajuan-form-panel {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 45px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #fff;
+}
+
+/* JUDUL FORM */
+
+.pengajuan-form-heading {
+    margin-bottom: 32px;
+}
+
+.pengajuan-form-heading h2 {
+    color: #75452F;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.pengajuan-form-heading p {
+    color: #777;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* =========================================
+   INPUT FORM
+========================================= */
+
+.pengajuan-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 25px;
+    row-gap: 23px;
+}
+
+.pengajuan-field {
+    min-width: 0;
+}
+
+.pengajuan-field label {
+    display: block;
+    color: #555;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.pengajuan-field .form-control,
+.pengajuan-field .form-select {
+    width: 100%;
+    height: 54px;
+    padding: 10px 15px;
+    border: 1px solid #dedede;
+    border-radius: 11px;
+    color: #333;
+    font-size: 14px;
+    background-color: #fff;
+    box-shadow: none;
+    transition: 0.2s;
+}
+
+.pengajuan-field .form-control::placeholder {
+    color: #aaa;
+}
+
+.pengajuan-field .form-control:focus,
+.pengajuan-field .form-select:focus {
+    border-color: #8FB99A;
+    box-shadow: 0 0 0 3px rgba(143, 185, 154, 0.15);
+}
+
+.pengajuan-field .pengajuan-readonly {
+    background: #f0f2f0;
+    color: #777;
+    cursor: not-allowed;
+}
+
+.pengajuan-field .is-invalid {
+    border-color: #dc3545;
+}
+
+/* =========================================
+   INFORMASI PENGAJUAN
+========================================= */
+
+.pengajuan-notice {
+    margin-top: 25px;
+    padding: 13px 15px;
+    background: #f3f7f3;
+    border: 1px solid #e0ebe2;
+    border-radius: 10px;
+    color: #666;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pengajuan-notice i {
+    color: #8FB99A;
+    font-size: 17px;
+}
+
+/* =========================================
+   TOMBOL KIRIM PENGAJUAN
+========================================= */
+
+.pengajuan-submit {
+    width: 100%;
+    min-height: 58px;
+    margin-top: 30px;
+    padding: 12px 20px;
+    background: #75452F;
+    color: #fff;
+    border: none;
+    border-radius: 11px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.pengajuan-submit:hover {
+    background: #603823;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.pengajuan-submit i {
+    margin-left: 8px;
+}
+
+/* =========================================
+   TOMBOL KEMBALI
+========================================= */
+
+.pengajuan-back-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin-top: 16px;
+    padding: 12px;
+    color: #75452F;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.pengajuan-back-bottom:hover {
+    color: #8FB99A;
+}
+
+/* FOOTER DIHILANGKAN */
+
+.pengajuan-footer {
+    display: none;
+}
+woiii
+
+/* =========================================
+   HALAMAN KELOLA KOS - SEWASINI
+   DESKTOP VERSION
+========================================= */
+
+.kelola-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background: #EDF5EF;
+    font-family: 'Roboto', sans-serif;
+    color: #344139;
+}
+
+/* SIDEBAR */
+
+.kelola-sidebar {
+    flex: 0 0 250px;
+    width: 250px;
+    min-height: 100vh;
+    padding: 25px 17px 20px;
+    background: #FFFFFF;
+    border-right: 1px solid #DDE8DF;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.kelola-logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 10px;
+    margin-bottom: 45px;
+    color: #75452F;
+    font-size: 25px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.kelola-logo:hover {
+    color: #75452F;
+}
+
+.kelola-logo i {
+    color: #8FB99A;
+    font-size: 30px;
+}
+
+.kelola-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.kelola-label {
+    margin: 0 10px 20px;
+    color: #68786C;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.kelola-link {
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    border-radius: 10px;
+    color: #68756B;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+    transition: 0.2s;
+}
+
+.kelola-link i {
+    width: 18px;
+    text-align: center;
+    color: #8FB99A;
+}
+
+.kelola-link:hover {
+    background: #F0F5F1;
+    color: #75452F;
+}
+
+.kelola-link.active {
+    background: #EDF4EF;
+    color: #75452F;
+    font-weight: 700;
+}
+
+.kelola-link.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 3px;
+    background: #75452F;
+    border-radius: 5px;
+}
+
+.kelola-link.active i {
+    color: #75452F;
+}
+
+/* LOGOUT DAN COPYRIGHT */
+
+.kelola-sidebar-bottom {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #EDF0ED;
+}
+
+.kelola-copyright {
+    padding: 15px 8px 0;
+    margin-top: 12px;
+    border-top: 1px solid #EDF0ED;
+}
+
+.kelola-copyright p {
+    margin: 0 0 5px;
+    color: #68756B;
+    font-size: 11px;
+}
+
+.kelola-copyright small {
+    color: #89948B;
+    font-size: 10px;
+}
+
+/* KONTEN UTAMA */
+
+.kelola-main {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: 0;
+    padding: 35px 42px 30px;
+    background: #EDF5EF;
+}
+
+/* HEADER HALAMAN */
+
+.kelola-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.kelola-breadcrumb {
+    margin-bottom: 13px;
+    color: #68756B;
+    font-size: 13px;
+}
+
+.kelola-breadcrumb span {
+    margin: 0 8px;
+    color: #9AA79D;
+}
+
+.kelola-page-header h1 {
+    margin: 0 0 7px;
+    color: #75452F;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.kelola-page-header p {
+    margin: 0;
+    color: #718076;
+    font-size: 14px;
+}
+
+/* TOMBOL TAMBAH KOS */
+
+.btn-tambah-kos {
+    min-width: 175px;
+    min-height: 48px;
+    padding: 0 20px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: #75452F;
+    border: none;
+    border-radius: 9px;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btn-tambah-kos:hover {
+    background: #603823;
+    color: #FFFFFF;
+}
+
+/* INFORMASI DAFTAR KOS */
+
+.kelola-list-info {
+    margin-bottom: 18px;
+}
+
+.kelola-list-info h5 {
+    margin-bottom: 5px;
+    color: #75452F;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.kelola-list-info p {
+    margin: 0;
+    color: #718076;
+    font-size: 13px;
+}
+
+/* GRID KOS */
+
+.kelola-kos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+/* CARD KOS */
+
+.kelola-kos-card {
+    min-width: 0;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #DFE9E1;
+    border-radius: 15px;
+    box-shadow: 0 5px 14px rgba(65, 91, 70, 0.06);
+    transition: 0.2s;
+}
+
+.kelola-kos-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(65, 91, 70, 0.10);
+}
+
+/* FOTO KOS */
+
+.kelola-kos-image {
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+    background: #EAF2EC;
+}
+
+.kelola-kos-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.kelola-no-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #EDF5EF;
+    color: #718076;
+    font-size: 13px;
+}
+
+.kelola-no-image i {
+    color: #8FB99A;
+    font-size: 30px;
+}
+
+/* INFORMASI KOS */
+
+.kelola-kos-info {
+    padding: 17px 19px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.kelola-kos-info h5 {
+    margin: 0 0 9px;
+    color: #344139;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.kelola-kos-category {
+    margin-bottom: 9px;
+    color: #62836A;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.kelola-kos-location {
+    min-height: 36px;
+    margin-bottom: 12px;
+    color: #718076;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* HARGA DAN INFORMASI BAWAH */
+
+.kelola-kos-bottom {
+    margin-top: 8px;
+}
+
+.kelola-kos-bottom h4 {
+    margin: 0 0 12px;
+    color: #75452F;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.kelola-kos-bottom h4 small {
+    color: #87948A;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.kelola-kos-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 11px;
+    border-top: 1px solid #E8EEE9;
+    color: #718076;
+    font-size: 11px;
+}
+
+.kelola-kos-meta i {
+    margin-right: 5px;
+    color: #8FB99A;
+}
+
+/* HALAMAN KOS KOSONG */
+
+.kelola-empty {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #FFFFFF;
+    border: 1px solid #DFE9E1;
+    border-radius: 15px;
+    padding: 35px;
+}
+
+.kelola-empty-icon {
+    width: 75px;
+    height: 75px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #EDF5EF;
+    color: #8FB99A;
+    font-size: 32px;
+}
+
+.kelola-empty h3 {
+    margin-bottom: 10px;
+    color: #75452F;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.kelola-empty p {
+    max-width: 480px;
+    margin-bottom: 22px;
+    color: #718076;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* FORM PENDAFTARAN KOS */
+
+.kelola-form-wrapper {
+    width: 100%;
+    padding: 28px;
+    background: #FFFFFF;
+    border: 1px solid #DFE9E1;
+    border-radius: 15px;
+}
+
+.kelola-form-heading {
+    margin-bottom: 25px;
+}
+
+.kelola-form-heading h4 {
+    margin-bottom: 7px;
+    color: #75452F;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.kelola-form-heading p {
+    margin: 0;
+    color: #718076;
+    font-size: 14px;
+}
+
+.kelola-form-wrapper .form-section {
+    height: 100%;
+    padding: 22px;
+    background: #FAFCFA;
+    border: 1px solid #E3EBE4;
+    border-radius: 12px;
+}
+
+.kelola-form-wrapper .form-control,
+.kelola-form-wrapper .form-select {
+    min-height: 43px;
+    border: 1px solid #DCE5DE;
+    border-radius: 8px;
+    box-shadow: none;
+    font-size: 13px;
+}
+
+.kelola-form-wrapper .form-control:focus,
+.kelola-form-wrapper .form-select:focus {
+    border-color: #8FB99A;
+    box-shadow: 0 0 0 3px rgba(143, 185, 154, 0.15);
+}
+
+.kelola-form-wrapper .form-label {
+    color: #4D5C51;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kelola-form-wrapper .upload-area {
+    padding: 25px;
+    text-align: center;
+    background: #F0F6F1;
+    border: 2px dashed #A9C9B0;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.kelola-form-wrapper .upload-area:hover {
+    background: #E8F2EA;
+}
+
+.kelola-form-wrapper .preview-item {
+    height: 110px;
+    overflow: hidden;
+    border-radius: 9px;
+}
+
+.kelola-form-wrapper .preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.kelola-form-wrapper .btn-choco {
+    background: #75452F;
+    color: #FFFFFF;
+    border: none;
+}
+
+.kelola-form-wrapper .btn-choco:hover {
+    background: #603823;
+    color: #FFFFFF;
+}
+
+/* =========================================
+   FIX POSISI SIDEBAR DAN KONTEN KELOLA KOS
+========================================= */
+
+html body .kelola-layout {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-height: 100vh;
+}
+
+html body .kelola-layout > .kelola-sidebar {
+    display: flex !important;
+    flex: 0 0 250px !important;
+    width: 250px !important;
+    min-width: 250px !important;
+    max-width: 250px !important;
+    min-height: 100vh;
+    position: relative !important;
+}
+
+html body .kelola-layout > .kelola-main {
+    display: block !important;
+    flex: 1 1 0% !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
 }

@@ -42,6 +42,47 @@ class AuthController extends Controller
         return redirect()->route('home.public');
     }
 
+
+    // Proses Login
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required',
+        ], [
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'password.required' => 'Password wajib diisi.',
+        ]);
+
+        if (Auth::attempt($credentials)) {
+
+            // Memperbarui session setelah login berhasil
+            $request->session()->regenerate();
+
+            $user = Auth::user();
+
+            // Menentukan halaman tujuan jika tidak ada halaman sebelumnya
+            if ($user->jenis_akun === 'pemilik') {
+                $halamanTujuan = route('home.pemilik');
+            } else {
+                $halamanTujuan = route('home.public');
+            }
+
+            // Mengutamakan halaman yang sebelumnya ingin dibuka
+            return redirect()->intended($halamanTujuan)
+                ->with('success', 'Login berhasil!');
+        }
+
+        // Jika email atau password salah
+        return back()
+            ->withErrors([
+                'email' => 'Email atau password yang kamu masukkan salah.',
+            ])
+            ->onlyInput('email');
+    }
+
+
     // Logout
     public function logout(Request $request)
     {
@@ -53,4 +94,3 @@ class AuthController extends Controller
         return redirect()->route('home.public');
     }
 }
-

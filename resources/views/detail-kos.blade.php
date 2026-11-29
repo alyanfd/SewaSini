@@ -239,8 +239,7 @@
 
                         @if ($jumlahKamarTersedia > 0)
 
-                            <a href="{{ url('/login') }}"
-                                class="btn btn-ajukan-sewa">
+                            <a href="{{ route('pengajuan.create', $kos->id) }}" class="btn btn-ajukan-sewa">
                                 Ajukan Sewa
                             </a>
 
@@ -289,6 +288,40 @@
                     <p>Belum ada ulasan untuk kos ini.</p>
 
                 </div>
+                @if (session('buka_form_ulasan'))
+                    <div class="write-review-form" id="form-ulasan">
+                        <h4>Tulis Ulasan</h4>
+
+                        <p>Bagikan pengalamanmu selama tinggal di kos ini.</p>
+
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label">Rating</label>
+                                <select class="form-select" name="rating">
+                                    <option value="">Pilih rating</option>
+                                    <option value="5">5 - Sangat Baik</option>
+                                    <option value="4">4 - Baik</option>
+                                    <option value="3">3 - Cukup</option>
+                                    <option value="2">2 - Kurang</option>
+                                    <option value="1">1 - Buruk</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Ulasan</label>
+                                <textarea class="form-control" name="komentar"
+                                    rows="4" placeholder="Ceritakan pengalamanmu..."></textarea>
+                            </div>
+
+                            <button type="button" class="btn btn-write-review" disabled>
+                                Kirim Ulasan
+                            </button>
+                            <small class="d-block mt-2 text-muted">
+                                Pengiriman ulasan belum dihubungkan ke database.
+                            </small>
+                        </form>
+                    </div>
+                @endif
 
 
                 <!-- TOMBOL TULIS ULASAN -->
@@ -298,7 +331,7 @@
                         <p>Bagikan pengalamanmu untuk membantu calon penyewa lainnya.</p>
                     </div>
 
-                    <a href="{{ url('/login') }}" class="btn btn-write-review">
+                    <a href="{{ route('ulasan.create', $kos->id) }}" class="btn btn-write-review">
                         <i class="fas fa-pen me-2"></i>
                         Tulis Ulasan
                     </a>

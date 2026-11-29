@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -37,7 +36,7 @@
                         <a href="{{ url('/tentang-kami') }}"
                             class="nav-item nav-link active">Tentang Kami</a>
                         <a href="{{ url('/daftar-kos') }}" class="nav-item nav-link">Daftar Kos</a>
-                        <a href="{{ url('/#kontak') }}" class="nav-item nav-link">Kontak</a>
+                        <a href="{{ url('/kontak') }}" class="nav-item nav-link active">Kontak</a>
                     </div>
 
                     <div class="d-flex align-items-center gap-2">
@@ -91,6 +90,15 @@
 
                 <div class="col-lg-6">
                     <div class="about-illustration">
+
+                        {{-- Foto latar kos --}}
+                        <img src="{{ asset('assets/img/GAMBARKOS.png') }}"
+                            alt="Foto kos SewaSini"
+                            class="about-illustration-bg">
+
+                        {{-- Overlay gelap tipis agar teks tetap terbaca --}}
+                        <div class="about-illustration-overlay"></div>
+
                         <div class="about-illustration-icon">
                             <i class="fas fa-house"></i>
                         </div>
@@ -101,8 +109,6 @@
                             <p>Temukan kos, temukan kenyamanan.</p>
                         </div>
 
-                        <i class="fas fa-key about-decoration-key"></i>
-                        <i class="fas fa-heart about-decoration-heart"></i>
                     </div>
                 </div>
 
@@ -273,6 +279,13 @@
 
     <!-- CARA KERJA -->
     <section class="about-how-it-works">
+
+        {{-- Foto latar (dibuat pudar dan agak blur lewat CSS) --}}
+        <img src="{{ asset('assets/img/kos-2.png') }}"
+            alt=""
+            aria-hidden="true"
+            class="about-how-bg">
+
         <div class="container">
 
             <div class="about-heading-center">

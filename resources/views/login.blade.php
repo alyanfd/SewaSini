@@ -54,38 +54,59 @@
                 Silakan masukkan email dan password untuk masuk ke akunmu.
             </p>
 
-            <form>
+            
+<form action="{{ route('login.process') }}" method="POST">
+    @csrf
 
-                <div class="login-field">
-                    <label>Email</label>
-                    <div class="login-input">
-                        <i class="fas fa-envelope"></i>
-                        <input type="email" placeholder="Masukkan email">
-                    </div>
-                </div>
+    <div class="login-field">
+        <label>Email</label>
+        <div class="login-input">
+            <i class="fas fa-envelope"></i>
+            <input
+                type="email"
+                name="email"
+                placeholder="Masukkan email"
+                value="{{ old('email') }}"
+                required
+            >
+        </div>
 
-                <div class="login-field">
-                    <label>Password</label>
-                    <div class="login-input">
-                        <i class="fas fa-lock"></i>
-                        <input type="password" placeholder="Masukkan password">
-                    </div>
-                </div>
+        @error('email')
+            <small class="text-danger">{{ $message }}</small>
+        @enderror
+    </div>
 
-                <div class="login-options">
-                    <label>
-                        <input type="checkbox">
-                        Ingat Saya
-                    </label>
+    <div class="login-field">
+        <label>Password</label>
+        <div class="login-input">
+            <i class="fas fa-lock"></i>
+            <input
+                type="password"
+                name="password"
+                placeholder="Masukkan password"
+                required
+            >
+        </div>
 
-                    <a href="#">Lupa Password?</a>
-                </div>
+        @error('password')
+            <small class="text-danger">{{ $message }}</small>
+        @enderror
+    </div>
 
-                <button type="submit" class="login-submit">
-                    Login
-                </button>
+    <div class="login-options">
+        <label>
+            <input type="checkbox" name="remember">
+            Ingat Saya
+        </label>
 
-            </form>
+        <a href="#">Lupa Password?</a>
+    </div>
+
+    <button type="submit" class="login-submit">
+        Login
+    </button>
+</form>
+
 
             <p class="login-register-text">
                 Belum memiliki akun?
