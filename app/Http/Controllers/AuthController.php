@@ -31,6 +31,11 @@ class AuthController extends Controller
 
         $user = User::create($validated);
 
+        // Catat waktu login pertama
+        $user->forceFill([
+            'last_login_at' => now(),
+        ])->save();
+
         Auth::login($user);
 
         $request->session()->regenerate();
@@ -57,24 +62,25 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
 
-            // Memperbarui session setelah login berhasil
             $request->session()->regenerate();
 
             $user = Auth::user();
 
-            // Menentukan halaman tujuan jika tidak ada halaman sebelumnya
+            // Simpan waktu login terakhir
+            $user->forceFill([
+                'last_login_at' => now(),
+            ])->save();
+
             if ($user->jenis_akun === 'pemilik') {
                 $halamanTujuan = route('home.pemilik');
             } else {
                 $halamanTujuan = route('home.public');
             }
 
-            // Mengutamakan halaman yang sebelumnya ingin dibuka
             return redirect()->intended($halamanTujuan)
                 ->with('success', 'Login berhasil!');
         }
 
-        // Jika email atau password salah
         return back()
             ->withErrors([
                 'email' => 'Email atau password yang kamu masukkan salah.',

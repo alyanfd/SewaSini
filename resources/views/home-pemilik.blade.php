@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -29,6 +28,20 @@
 
 <body>
 
+    @php
+        $user = auth()->user();
+
+        if ($user && $user->jenis_akun === 'pemilik') {
+            $homeUrl = route('home.pemilik');
+        } elseif ($user && $user->jenis_akun === 'penyewa') {
+            $homeUrl = \Illuminate\Support\Facades\Route::has('dashboard.penyewa')
+                ? route('dashboard.penyewa')
+                : route('home.public');
+        } else {
+            $homeUrl = route('home.public');
+        }
+    @endphp
+
     <!-- Spinner -->
     <div id="spinner" class="show w-100 vh-100 bg-white position-fixed translate-middle top-50 start-50 d-flex align-items-center justify-content-center">
         <div class="spinner-grow text-primary" role="status"></div>
@@ -41,7 +54,7 @@
             <nav class="navbar navbar-expand navbar-light bg-white py-3">
 
                 <!-- Logo -->
-                <a href="{{ url('/home-pemilik') }}" class="navbar-brand">
+                <a href="{{ $homeUrl }}" class="navbar-brand">
                     <h1 class="m-0 d-flex align-items-center"
                         style="color: #75452F; font-weight: 700;">
                         <i class="fas fa-home me-2" style="color: #8FB99A;"></i>
@@ -54,67 +67,118 @@
 
                     <div class="navbar-nav mx-auto">
 
-                        <a href="{{ url('/home-pemilik') }}" class="nav-item nav-link active">
+                        <a href="{{ $homeUrl }}" class="nav-item nav-link active">
                             Home
                         </a>
 
-                        <a href="{{ url('/tentang-kami') }}" class="nav-item nav-link">Tentang Kami</a>
+                        <a href="{{ route('tentang.kami') }}" class="nav-item nav-link">
+                            Tentang Kami
+                        </a>
 
                         <a href="{{ route('kos.public') }}" class="nav-item nav-link">
                             Daftar Kos
                         </a>
 
-                        <a href="{{ url('/kontak') }}" class="nav-item nav-link">Kontak</a>
+                        <a href="{{ route('kontak') }}" class="nav-item nav-link">
+                            Kontak
+                        </a>
 
                     </div>
 
-                    <!-- Profil Pemilik -->
-                    <div class="dropdown">
+                    <!-- Jika Sudah Login -->
+                    @auth
 
-                        <button class="btn d-flex align-items-center gap-2 rounded-pill px-3"
-                            type="button"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false"
-                            style="background-color: #EAF3EC; border: 1px solid #8FB99A; color: #75452F;">
+                        <!-- Dropdown Profil Pengguna -->
+                        <div class="dropdown">
 
-                            <i class="fas fa-user-circle" style="font-size: 23px;"></i>
-                            <span>{{ auth()->user()->name ?? 'Pemilik Kos' }}</span>
-                            <i class="fas fa-chevron-down" style="font-size: 11px;"></i>
+                            <button class="btn d-flex align-items-center gap-2 rounded-pill px-3"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                                style="background-color: #EAF3EC; border: 1px solid #8FB99A; color: #75452F;">
 
-                        </button>
+                                <i class="fas fa-user-circle" style="font-size: 23px;"></i>
+                                <span>{{ $user->name }}</span>
+                                <i class="fas fa-chevron-down" style="font-size: 11px;"></i>
 
-                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2"
-                            style="min-width: 190px; border-radius: 12px;">
+                            </button>
 
-                            <li>
-                                <a class="dropdown-item py-2" href="{{ route('profile.edit') }}">
-                                    <i class="fas fa-user-edit me-2" style="color: #8FB99A;"></i>
-                                    Edit Profil
-                                </a>
-                            </li>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2"
+                                style="min-width: 250px; border-radius: 12px;">
 
-                            <li>
-                                <a class="dropdown-item py-2" href="{{ route('kos.index') }}">
-                                    <i class="fas fa-house-user me-2" style="color: #8FB99A;"></i>
-                                    Kos Saya
-                                </a>
-                            </li>
+                                @if ($user->jenis_akun === 'pemilik')
+                                    <li>
+                                        <a class="dropdown-item py-2" href="{{ route('dashboard.pemilik') }}">
+                                            <i class="fas fa-th-large me-2" style="color: #8FB99A;"></i>
+                                            Dashboard Pemilik
+                                        </a>
+                                    </li>
 
-                            <li><hr class="dropdown-divider"></li>
+                                @elseif ($user->jenis_akun === 'penyewa')
 
-                            <li>
-                                <form action="{{ route('logout') }}" method="POST">
-                                    @csrf
-                                    <button type="submit" class="dropdown-item py-2 text-danger">
-                                        <i class="fas fa-sign-out-alt me-2"></i>
-                                        Logout
-                                    </button>
-                                </form>
-                            </li>
+                                    @if (\Illuminate\Support\Facades\Route::has('dashboard.penyewa'))
+                                        <li>
+                                            <a class="dropdown-item py-2" href="{{ route('dashboard.penyewa') }}">
+                                                <i class="fas fa-th-large me-2" style="color: #8FB99A;"></i>
+                                                Dashboard Penyewa
+                                            </a>
+                                        </li>
+                                    @endif
 
-                        </ul>
+                                @endif
 
-                    </div>
+                                <li>
+                                    <div class="dropdown-item py-2 text-muted"
+                                        style="font-size: 12px; white-space: normal; cursor: default;">
+
+                                        <i class="fas fa-clock me-2" style="color: #8FB99A;"></i>
+                                        Login terakhir:
+
+                                        <div class="ms-4 mt-1" style="color: #75452F;">
+                                            @if ($user->last_login_at)
+                                                {{ \Illuminate\Support\Carbon::parse($user->last_login_at)->format('d-m-Y H:i') }}
+                                            @else
+                                                Belum ada informasi login
+                                            @endif
+                                        </div>
+
+                                    </div>
+                                </li>
+
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+
+                                <li>
+                                    <form action="{{ route('logout') }}" method="POST">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item py-2 text-danger">
+                                            <i class="fas fa-sign-out-alt me-2"></i>
+                                            Logout
+                                        </button>
+                                    </form>
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    @else
+
+                        <!-- Jika Belum Login -->
+                        <div class="d-flex align-items-center gap-2">
+
+                            <a href="{{ route('login') }}" class="btn btn-login-home">
+                                Login
+                            </a>
+
+                            <a href="{{ url('/daftar-akun') }}" class="btn btn-sewasini">
+                                Daftar Akun
+                            </a>
+
+                        </div>
+
+                    @endauth
 
                 </div>
 
@@ -299,191 +363,7 @@
 
 
     <!-- REKOMENDASI KOS -->
-    <section class="container-fluid kos-section py-5">
-        <div class="container py-4">
-
-            <div class="kos-heading text-center mb-5">
-                <span class="kos-label">Temukan Tempat Tinggalmu</span>
-                <h2>Rekomendasi Kos</h2>
-                <p>
-                    Pilihan kos nyaman yang bisa kamu pertimbangkan
-                    sesuai kebutuhanmu.
-                </p>
-            </div>
-
-            <div class="row g-4">
-
-                <!-- Kos 1 -->
-                <div class="col-md-6 col-lg-3">
-                    <div class="kos-card">
-                        <div class="kos-image">
-                            <img src="{{ asset('assets/img/kos/kos-1.jpg') }}" alt="Foto Kos 1">
-                            <span class="kos-category">Kos Putri</span>
-                        </div>
-
-                        <div class="kos-card-body">
-                            <div class="kos-rating">
-                                <i class="fas fa-star"></i>
-                                <span>4.8</span>
-                            </div>
-
-                            <h5>Nama Kos 1</h5>
-
-                            <p class="kos-location">
-                                <i class="fas fa-map-marker-alt"></i>
-                                Pekanbaru, Riau
-                            </p>
-
-                            <p class="kos-description">
-                                Kos nyaman dengan fasilitas yang
-                                mendukung kebutuhan sehari-hari.
-                            </p>
-
-                            <div class="kos-card-footer">
-                                <div class="kos-price">
-                                    <strong>Rp850.000</strong>
-                                    <small>/ bulan</small>
-                                </div>
-
-                                <a href="{{ route('kos.public') }}" class="btn-detail">
-                                    Lihat Detail
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Kos 2 -->
-                <div class="col-md-6 col-lg-3">
-                    <div class="kos-card">
-                        <div class="kos-image">
-                            <img src="{{ asset('assets/img/kos/kos-2.jpg') }}" alt="Foto Kos 2">
-                            <span class="kos-category">Kos Putra</span>
-                        </div>
-
-                        <div class="kos-card-body">
-                            <div class="kos-rating">
-                                <i class="fas fa-star"></i>
-                                <span>4.7</span>
-                            </div>
-
-                            <h5>Nama Kos 2</h5>
-
-                            <p class="kos-location">
-                                <i class="fas fa-map-marker-alt"></i>
-                                Pekanbaru, Riau
-                            </p>
-
-                            <p class="kos-description">
-                                Hunian praktis dengan lingkungan
-                                yang nyaman dan strategis.
-                            </p>
-
-                            <div class="kos-card-footer">
-                                <div class="kos-price">
-                                    <strong>Rp750.000</strong>
-                                    <small>/ bulan</small>
-                                </div>
-
-                                <a href="{{ route('kos.public') }}" class="btn-detail">
-                                    Lihat Detail
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Kos 3 -->
-                <div class="col-md-6 col-lg-3">
-                    <div class="kos-card">
-                        <div class="kos-image">
-                            <img src="{{ asset('assets/img/kos/kos-3.jpg') }}" alt="Foto Kos 3">
-                            <span class="kos-category">Kos Campur</span>
-                        </div>
-
-                        <div class="kos-card-body">
-                            <div class="kos-rating">
-                                <i class="fas fa-star"></i>
-                                <span>4.9</span>
-                            </div>
-
-                            <h5>Nama Kos 3</h5>
-
-                            <p class="kos-location">
-                                <i class="fas fa-map-marker-alt"></i>
-                                Pekanbaru, Riau
-                            </p>
-
-                            <p class="kos-description">
-                                Menawarkan kamar yang nyaman
-                                dengan fasilitas yang memadai.
-                            </p>
-
-                            <div class="kos-card-footer">
-                                <div class="kos-price">
-                                    <strong>Rp1.000.000</strong>
-                                    <small>/ bulan</small>
-                                </div>
-
-                                <a href="{{ route('kos.public') }}" class="btn-detail">
-                                    Lihat Detail
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Kos 4 -->
-                <div class="col-md-6 col-lg-3">
-                    <div class="kos-card">
-                        <div class="kos-image">
-                            <img src="{{ asset('assets/img/kos/kos-4.jpg') }}" alt="Foto Kos 4">
-                            <span class="kos-category">Kos Putri</span>
-                        </div>
-
-                        <div class="kos-card-body">
-                            <div class="kos-rating">
-                                <i class="fas fa-star"></i>
-                                <span>4.6</span>
-                            </div>
-
-                            <h5>Nama Kos 4</h5>
-
-                            <p class="kos-location">
-                                <i class="fas fa-map-marker-alt"></i>
-                                Pekanbaru, Riau
-                            </p>
-
-                            <p class="kos-description">
-                                Tempat tinggal dengan suasana
-                                yang tenang dan nyaman.
-                            </p>
-
-                            <div class="kos-card-footer">
-                                <div class="kos-price">
-                                    <strong>Rp900.000</strong>
-                                    <small>/ bulan</small>
-                                </div>
-
-                                <a href="{{ route('kos.public') }}" class="btn-detail">
-                                    Lihat Detail
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="text-center mt-5">
-                <a href="{{ route('kos.public') }}" class="btn-more-kos">
-                    Lihat Lebih Banyak
-                    <i class="fas fa-arrow-right ms-2"></i>
-                </a>
-            </div>
-
-        </div>
-    </section>
+    @include('partials.rekomendasi-kos')
     <!-- REKOMENDASI KOS END -->
 
 
@@ -626,16 +506,13 @@
     <!-- ULASAN PENGHUNI END -->
 
 
-    <!-- FOOTER -->
+    <!-- Footer SewaSini Start -->
     <div class="container-fluid sewasini-footer" id="kontak">
-
         <div class="container">
-
             <div class="row footer-main align-items-center">
 
                 <!-- Logo dan Sosial Media -->
                 <div class="col-lg-3 col-md-6 footer-brand">
-
                     <h2 class="footer-logo">
                         <i class="fas fa-house-user"></i> SewaSini
                     </h2>
@@ -647,25 +524,20 @@
                         <a href="#"><i class="fab fa-youtube"></i></a>
                         <a href="#"><i class="fab fa-tiktok"></i></a>
                     </div>
-
                 </div>
 
                 <!-- Navigasi -->
                 <div class="col-lg-2 col-md-6 footer-navigation">
-
                     <h6>Navigasi</h6>
 
-                    <a href="{{ url('/home-pemilik') }}">Beranda</a>
-                    <a href="#tentang">Tentang Kami</a>
+                    <a href="{{ $homeUrl }}">Beranda</a>
+                    <a href="{{ route('tentang.kami') }}">Tentang Kami</a>
                     <a href="{{ route('kos.public') }}">Daftar Kos</a>
-                    <a href="{{ route('kos.public') }}">List Kos</a>
-                    <a href="#kontak">Kontak</a>
-
+                    <a href="{{ route('kontak') }}">Kontak</a>
                 </div>
 
                 <!-- Kontak -->
                 <div class="col-lg-3 col-md-6 footer-contact">
-
                     <h6>Kontak Kami</h6>
 
                     <p>
@@ -682,36 +554,31 @@
                         <i class="fas fa-map-marker-alt"></i>
                         Pekanbaru, Riau
                     </p>
-
                 </div>
 
                 <!-- Ilustrasi Rumah -->
-                <div class="col-lg-4 col-md-6 footer-illustration">
-
-                    <div class="footer-landscape">
-                        <div class="footer-sun"></div>
-                        <div class="footer-house">
-                            <i class="fas fa-house"></i>
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-illustration">
+                        <div class="footer-landscape">
+                            <div class="footer-sun"></div>
+                            <i class="fas fa-home footer-house"></i>
+                            <i class="fas fa-tree footer-tree tree-one"></i>
+                            <i class="fas fa-tree footer-tree tree-two"></i>
+                            <i class="fas fa-star footer-star star-one"></i>
+                            <i class="fas fa-star footer-star star-two"></i>
                         </div>
-                        <i class="fas fa-tree footer-tree tree-one"></i>
-                        <i class="fas fa-tree footer-tree tree-two"></i>
-                        <i class="fas fa-star footer-star star-one"></i>
-                        <i class="fas fa-star footer-star star-two"></i>
                     </div>
-
                 </div>
 
             </div>
-
         </div>
 
         <!-- Copyright -->
         <div class="footer-copyright">
             <p>© 2026 SewaSini. Semua hak dilindungi.</p>
         </div>
-
     </div>
-    <!-- FOOTER END -->
+    <!-- Footer SewaSini End -->
 
 
     <!-- Back to Top -->

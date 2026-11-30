@@ -1,6 +1,6 @@
 
 <?php
-
+use App\Models\Kos;
 use App\Http\Controllers\PengajuanSewaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
@@ -12,11 +12,13 @@ use App\Http\Controllers\PemilikDashboardController;
 // ===============================
 // HALAMAN PUBLIK
 // ===============================
-
-// Home
+// Home Publik
 Route::get('/', function () {
-    return view('home');
+    $kos = Kos::latest()->take(4)->get();
+
+    return view('home', compact('kos'));
 })->name('home.public');
+
 
 // Daftar Akun
 Route::get('/daftar-akun', function () {
@@ -63,7 +65,12 @@ Route::get('/detail-kos/{id}', [KosController::class, 'show'])
 // ===============================
 
 Route::middleware('auth')->group(function () {
+    // Home Pemilik
+    Route::get('/home-pemilik', function () {
+        $kos = Kos::latest()->take(4)->get();
 
+        return view('home-pemilik', compact('kos'));
+    })->name('home.pemilik');
     // Dashboard Pemilik
     Route::get('/dashboard-pemilik', [PemilikDashboardController::class, 'index'])
     ->name('dashboard.pemilik');
@@ -100,6 +107,12 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/pengajuan-sewa/{id}', [PengajuanSewaController::class, 'store'])
         ->name('pengajuan.store');
+
+    Route::get('/ulasan-pemilik', function () {
+    abort_unless(auth()->user()->jenis_akun === 'pemilik', 403);
+
+        return view('ulasan-pemilik');
+    })->name('ulasan.pemilik');
 
 });
 

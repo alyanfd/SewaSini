@@ -52,7 +52,7 @@
                 <span>Kelola Kos</span>
             </a>
 
-            <a href="#" class="kelola-link">
+            <a href="{{ route('ulasan.pemilik') }}" class="owner-menu-link">
                 <i class="fas fa-star"></i>
                 <span>Ulasan</span>
             </a>

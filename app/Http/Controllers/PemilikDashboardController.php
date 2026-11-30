@@ -13,7 +13,7 @@ class PemilikDashboardController extends Controller
         $user = Auth::user();
 
         // Pastikan akun yang masuk adalah pemilik kos
-        abort_unless($user->jenis_akun === 'pemilik', 403);
+        abort_unless($user && $user->jenis_akun === 'pemilik', 403);
 
         // Mengambil seluruh kos milik pemilik yang sedang login
         $kos = Kos::where('user_id', $user->id)
@@ -29,12 +29,31 @@ class PemilikDashboardController extends Controller
 
         $kamarTerisi = max(0, $totalKamar - $kamarTersedia);
 
+        // Data pengajuan sewa
+        $pengajuanTerbaru = collect();
+        $jumlahPengajuanMenunggu = 0;
+
+        // Data pendapatan
+        $pendapatanBulanIni = 0;
+
+        // Data ulasan
+        $ulasanTerbaru = collect();
+        $ratingRataRata = 0;
+        $jumlahUlasan = 0;
+
         return view('dashboard-pemilik', compact(
+            'user',
             'kos',
             'totalKos',
             'totalKamar',
             'kamarTersedia',
-            'kamarTerisi'
+            'kamarTerisi',
+            'pengajuanTerbaru',
+            'jumlahPengajuanMenunggu',
+            'pendapatanBulanIni',
+            'ulasanTerbaru',
+            'ratingRataRata',
+            'jumlahUlasan'
         ));
     }
 }

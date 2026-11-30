@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -17,12 +18,27 @@
 
 <body class="tentang-kami-page">
 
+    @php
+        $user = auth()->user();
+
+        if ($user && $user->jenis_akun === 'pemilik') {
+            $homeUrl = route('home.pemilik');
+        } elseif ($user && $user->jenis_akun === 'penyewa') {
+            $homeUrl = \Illuminate\Support\Facades\Route::has('dashboard.penyewa')
+                ? route('dashboard.penyewa')
+                : route('home.public');
+        } else {
+            $homeUrl = route('home.public');
+        }
+    @endphp
+
     <!-- NAVBAR -->
     <div class="container-fluid fixed-top bg-white shadow-sm">
         <div class="container px-0">
             <nav class="navbar navbar-expand navbar-light bg-white py-3">
 
-                <a href="{{ url('/') }}" class="navbar-brand">
+                <!-- LOGO -->
+                <a href="{{ $homeUrl }}" class="navbar-brand">
                     <h1 class="m-0 d-flex align-items-center"
                         style="color: #75452F; font-weight: 700;">
                         <i class="fas fa-home me-2" style="color: #8FB99A;"></i>
@@ -31,37 +47,70 @@
                 </a>
 
                 <div class="navbar-collapse">
+
+                    <!-- NAVIGASI -->
                     <div class="navbar-nav mx-auto">
-                        <a href="{{ url('/') }}" class="nav-item nav-link">Home</a>
-                        <a href="{{ url('/tentang-kami') }}"
-                            class="nav-item nav-link active">Tentang Kami</a>
-                        <a href="{{ url('/daftar-kos') }}" class="nav-item nav-link">Daftar Kos</a>
-                        <a href="{{ url('/kontak') }}" class="nav-item nav-link active">Kontak</a>
+
+                        <a href="{{ $homeUrl }}" class="nav-item nav-link">
+                            Home
+                        </a>
+
+                        <a href="{{ route('tentang.kami') }}"
+                            class="nav-item nav-link active">
+                            Tentang Kami
+                        </a>
+
+                        <a href="{{ route('kos.public') }}"
+                            class="nav-item nav-link">
+                            Daftar Kos
+                        </a>
+
+                        <a href="{{ route('kontak') }}"
+                            class="nav-item nav-link">
+                            Kontak
+                        </a>
+
                     </div>
 
+                    <!-- AKUN PENGGUNA -->
                     <div class="d-flex align-items-center gap-2">
-                        <a href="{{ url('/login') }}"
-                            class="btn btn-login-home rounded-pill px-4">
-                            Login
-                        </a>
 
-                        <a href="{{ url('/daftar-akun') }}"
-                            class="btn rounded-pill px-4"
-                            style="background-color: #75452F; color: white;">
-                            Daftar Akun
-                        </a>
+                        @auth
+
+                            <span style="color: #75452F;">
+                                <i class="fas fa-user-circle me-1"></i>
+                                {{ $user->name }}
+                            </span>
+
+                        @else
+
+                            <a href="{{ route('login') }}"
+                                class="btn btn-login-home rounded-pill px-4">
+                                Login
+                            </a>
+
+                            <a href="{{ url('/daftar-akun') }}"
+                                class="btn rounded-pill px-4"
+                                style="background-color: #75452F; color: white;">
+                                Daftar Akun
+                            </a>
+
+                        @endauth
+
                     </div>
                 </div>
 
             </nav>
         </div>
     </div>
+    <!-- NAVBAR END -->
 
 
     <!-- HERO TENTANG KAMI -->
     <section class="about-hero">
         <div class="container">
             <div class="about-hero-content">
+
                 <span class="about-label">TENTANG SEWASINI</span>
 
                 <h1>
@@ -74,10 +123,11 @@
                     mudah, praktis, dan terpercaya bersama SewaSini.
                 </p>
 
-                <a href="{{ url('/daftar-kos') }}" class="btn about-hero-button">
+                <a href="{{ route('kos.public') }}" class="btn about-hero-button">
                     Jelajahi Kos
                     <i class="fas fa-arrow-right ms-2"></i>
                 </a>
+
             </div>
         </div>
     </section>
@@ -91,12 +141,10 @@
                 <div class="col-lg-6">
                     <div class="about-illustration">
 
-                        {{-- Foto latar kos --}}
                         <img src="{{ asset('assets/img/GAMBARKOS.png') }}"
                             alt="Foto kos SewaSini"
                             class="about-illustration-bg">
 
-                        {{-- Overlay gelap tipis agar teks tetap terbaca --}}
                         <div class="about-illustration-overlay"></div>
 
                         <div class="about-illustration-icon">
@@ -160,6 +208,7 @@
 
                 <div class="col-md-6">
                     <div class="about-purpose-card">
+
                         <div class="about-purpose-icon">
                             <i class="fas fa-eye"></i>
                         </div>
@@ -171,11 +220,13 @@
                             yang memudahkan masyarakat mendapatkan informasi
                             tempat tinggal secara praktis dan jelas.
                         </p>
+
                     </div>
                 </div>
 
                 <div class="col-md-6">
                     <div class="about-purpose-card">
+
                         <div class="about-purpose-icon">
                             <i class="fas fa-bullseye"></i>
                         </div>
@@ -188,6 +239,7 @@
                             <li>Membantu pemilik mengelola informasi kos.</li>
                             <li>Mendukung pengalaman mencari kos yang lebih nyaman.</li>
                         </ul>
+
                     </div>
                 </div>
 
@@ -202,9 +254,11 @@
 
             <div class="about-heading-center">
                 <span class="about-section-label">KENAPA SEWASINI?</span>
+
                 <h2 class="about-section-title">
                     Mencari Kos Jadi Lebih Mudah
                 </h2>
+
                 <p>
                     Berbagai kemudahan untuk membantu proses pencarian kos.
                 </p>
@@ -214,6 +268,7 @@
 
                 <div class="col-md-6 col-lg-3">
                     <div class="about-benefit-card">
+
                         <div class="about-benefit-icon">
                             <i class="fas fa-circle-info"></i>
                         </div>
@@ -224,11 +279,13 @@
                             Lihat informasi kos seperti harga, lokasi,
                             fasilitas, dan deskripsi dalam satu tempat.
                         </p>
+
                     </div>
                 </div>
 
                 <div class="col-md-6 col-lg-3">
                     <div class="about-benefit-card">
+
                         <div class="about-benefit-icon">
                             <i class="fas fa-magnifying-glass"></i>
                         </div>
@@ -239,11 +296,13 @@
                             Temukan pilihan kos berdasarkan informasi
                             yang sesuai dengan kebutuhanmu.
                         </p>
+
                     </div>
                 </div>
 
                 <div class="col-md-6 col-lg-3">
                     <div class="about-benefit-card">
+
                         <div class="about-benefit-icon">
                             <i class="fas fa-bed"></i>
                         </div>
@@ -254,11 +313,13 @@
                             Ketahui informasi jumlah kamar dan
                             ketersediaan kamar pada kos.
                         </p>
+
                     </div>
                 </div>
 
                 <div class="col-md-6 col-lg-3">
                     <div class="about-benefit-card">
+
                         <div class="about-benefit-icon">
                             <i class="fas fa-star"></i>
                         </div>
@@ -269,6 +330,7 @@
                             Lihat pengalaman penghuni sebagai bahan
                             pertimbangan sebelum memilih kos.
                         </p>
+
                     </div>
                 </div>
 
@@ -280,7 +342,6 @@
     <!-- CARA KERJA -->
     <section class="about-how-it-works">
 
-        {{-- Foto latar (dibuat pudar dan agak blur lewat CSS) --}}
         <img src="{{ asset('assets/img/kos-2.png') }}"
             alt=""
             aria-hidden="true"
@@ -290,9 +351,11 @@
 
             <div class="about-heading-center">
                 <span class="about-section-label">CARA KERJA</span>
+
                 <h2 class="about-section-title">
                     Mulai Temukan Kos dengan Mudah
                 </h2>
+
                 <p>
                     Hanya dengan beberapa langkah, kamu bisa mulai mencari
                     tempat tinggal yang sesuai.
@@ -303,6 +366,7 @@
 
                 <div class="col-md-4">
                     <div class="about-step-card">
+
                         <div class="about-step-number">01</div>
 
                         <div class="about-step-icon">
@@ -315,11 +379,13 @@
                             Buka halaman daftar kos dan temukan berbagai
                             pilihan kos yang tersedia.
                         </p>
+
                     </div>
                 </div>
 
                 <div class="col-md-4">
                     <div class="about-step-card">
+
                         <div class="about-step-number">02</div>
 
                         <div class="about-step-icon">
@@ -332,11 +398,13 @@
                             Periksa informasi harga, lokasi, fasilitas,
                             dan ketersediaan kamar.
                         </p>
+
                     </div>
                 </div>
 
                 <div class="col-md-4">
                     <div class="about-step-card">
+
                         <div class="about-step-number">03</div>
 
                         <div class="about-step-icon">
@@ -349,6 +417,7 @@
                             Tentukan pilihan kos yang sesuai dan lanjutkan
                             proses pengajuan sewa.
                         </p>
+
                     </div>
                 </div>
 
@@ -361,6 +430,7 @@
     <section class="about-cta">
         <div class="container">
             <div class="about-cta-content">
+
                 <h2>Sudah Siap Menemukan Kos yang Tepat?</h2>
 
                 <p>
@@ -368,58 +438,111 @@
                     bersama SewaSini.
                 </p>
 
-                <a href="{{ url('/daftar-kos') }}" class="btn about-cta-button">
+                <a href="{{ route('kos.public') }}" class="btn about-cta-button">
                     Cari Kos Sekarang
                     <i class="fas fa-arrow-right ms-2"></i>
                 </a>
+
             </div>
         </div>
     </section>
 
 
-    <!-- FOOTER -->
-    <footer class="about-footer">
+    <!-- FOOTER SEWASINI -->
+    <div class="container-fluid sewasini-footer" id="kontak">
         <div class="container">
-            <div class="row g-4">
 
-                <div class="col-lg-5">
-                    <h3>
-                        <i class="fas fa-house me-2"></i>
-                        SewaSini
-                    </h3>
+            <div class="row footer-main align-items-center">
+
+                <!-- LOGO DAN SOSIAL MEDIA -->
+                <div class="col-lg-3 col-md-6 footer-brand">
+
+                    <h2 class="footer-logo">
+                        <i class="fas fa-house-user"></i> SewaSini
+                    </h2>
+
+                    <p>Cari kos, lebih mudah bersama SewaSini!</p>
+
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+
+                </div>
+
+
+                <!-- NAVIGASI -->
+                <div class="col-lg-2 col-md-6 footer-navigation">
+
+                    <h6>Navigasi</h6>
+
+                    <a href="{{ $homeUrl }}">Beranda</a>
+
+                    <a href="{{ route('tentang.kami') }}">Tentang Kami</a>
+
+                    <a href="{{ route('kos.public') }}">Daftar Kos</a>
+
+                    <a href="{{ route('kontak') }}">Kontak</a>
+
+                </div>
+
+
+                <!-- KONTAK -->
+                <div class="col-lg-3 col-md-6 footer-contact">
+
+                    <h6>Kontak Kami</h6>
 
                     <p>
-                        Cari kos, lebih mudah bersama SewaSini!
+                        <i class="fas fa-envelope"></i>
+                        support@sewasini.id
                     </p>
+
+                    <p>
+                        <i class="fas fa-phone"></i>
+                        +62 812 3456 7890
+                    </p>
+
+                    <p>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Pekanbaru, Riau
+                    </p>
+
                 </div>
 
-                <div class="col-lg-3 col-md-6">
-                    <h5>Halaman</h5>
 
-                    <a href="{{ url('/') }}">Home</a>
-                    <a href="{{ url('/tentang-kami') }}">Tentang Kami</a>
-                    <a href="{{ url('/daftar-kos') }}">Daftar Kos</a>
-                </div>
-
+                <!-- ILUSTRASI RUMAH -->
                 <div class="col-lg-4 col-md-6">
-                    <h5>Akun</h5>
 
-                    <a href="{{ url('/login') }}">Login</a>
-                    <a href="{{ url('/daftar-akun') }}">Daftar Akun</a>
+                    <div class="footer-illustration">
+                        <div class="footer-landscape">
+
+                            <div class="footer-sun"></div>
+
+                            <i class="fas fa-home footer-house"></i>
+
+                            <i class="fas fa-tree footer-tree tree-one"></i>
+                            <i class="fas fa-tree footer-tree tree-two"></i>
+
+                            <i class="fas fa-star footer-star star-one"></i>
+                            <i class="fas fa-star footer-star star-two"></i>
+
+                        </div>
+                    </div>
+
                 </div>
 
-            </div>
-
-            <div class="about-footer-bottom">
-                <p class="mb-0">
-                    © 2026 SewaSini. All Rights Reserved.
-                </p>
             </div>
         </div>
-    </footer>
 
 
-    <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
+        <!-- COPYRIGHT -->
+        <div class="footer-copyright">
+            <p>© 2026 SewaSini. Semua hak dilindungi.</p>
+        </div>
+
+    </div>
+    <!-- FOOTER END -->
 
 </body>
 </html>
