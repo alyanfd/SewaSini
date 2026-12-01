@@ -7,7 +7,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\KosController;
 use App\Http\Controllers\PemilikDashboardController;
-
+use App\Http\Controllers\Admin\AdminAuthController;
 
 // ===============================
 // HALAMAN PUBLIK
@@ -123,3 +123,65 @@ Route::middleware('auth')->group(function () {
 
 Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
+
+// ======================================
+// HALAMAN KHUSUS ADMIN
+// ======================================
+
+// Login Admin
+Route::prefix('admin')->name('admin.')->group(function () {
+
+    Route::get('/login', [AdminAuthController::class, 'showLogin'])
+        ->name('login');
+
+    Route::post('/login', [AdminAuthController::class, 'login'])
+        ->name('login.process');
+
+});
+
+// Halaman khusus admin yang sudah login
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware('admin')
+    ->group(function () {
+
+        Route::get('/dashboard', function () {
+            $totalKos = \App\Models\Kos::count();
+
+            $totalPengguna = \App\Models\User::whereIn(
+                'jenis_akun',
+                ['pemilik', 'penyewa']
+            )->count();
+
+            $totalPemilik = \App\Models\User::where(
+                'jenis_akun',
+                'pemilik'
+            )->count();
+
+            $totalPenyewa = \App\Models\User::where(
+                'jenis_akun',
+                'penyewa'
+            )->count();
+
+            $kosTerbaru = \App\Models\Kos::latest()
+                ->take(5)
+                ->get();
+
+            return view('admin.dashboard', compact(
+                'totalKos',
+                'totalPengguna',
+                'totalPemilik',
+                'totalPenyewa',
+                'kosTerbaru'
+            ));
+        })->name('dashboard');
+
+        Route::get('/daftar-akun', [AdminAuthController::class, 'showRegister'])
+            ->name('register');
+
+        Route::post('/daftar-akun', [AdminAuthController::class, 'register'])
+            ->name('register.process');
+
+        Route::post('/logout', [AdminAuthController::class, 'logout'])
+            ->name('logout');
+    });
