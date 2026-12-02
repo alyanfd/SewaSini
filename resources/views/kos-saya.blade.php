@@ -51,7 +51,11 @@
                 <i class="fas fa-building"></i>
                 <span>Kelola Kos</span>
             </a>
-
+            <a href="{{ route('pengajuan.pemilik') }}"
+            class="kelola-link {{ request()->routeIs('pengajuan.pemilik') ? 'active' : '' }}">
+                <i class="fas fa-file-alt"></i>
+                <span>Pengajuan Sewa</span>
+            </a>
             <a href="{{ route('ulasan.pemilik') }}" class="owner-menu-link">
                 <i class="fas fa-star"></i>
                 <span>Ulasan</span>

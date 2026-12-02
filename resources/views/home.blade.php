@@ -162,20 +162,22 @@
 
                     </div>
                 </div>
-
-                <!-- Bagian Kanan: Ilustrasi -->
+                
+                <!-- Bagian Kanan: Foto Kos -->
                 <div class="col-lg-5">
-                    <div class="hero-illustration">
+                    <div class="hero-photo-wrapper">
 
-                        <div class="hero-house-icon">
-                            <i class="fas fa-house-user"></i>
-                        </div>
+                        <!-- Foto Kos -->
+                        <img
+                            src="{{ asset('assets/img/kos-1.png') }}"
+                            alt="Foto Kos SewaSini"
+                            class="hero-photo"
+                        >
 
-                        <div class="hero-decoration decoration-one"></div>
-                        <div class="hero-decoration decoration-two"></div>
-
+                        <!-- Kartu Informasi yang Menimpa Foto -->
                         <div class="hero-info-card">
                             <i class="fas fa-map-marker-alt"></i>
+
                             <div>
                                 <strong>Temukan Kos Impianmu</strong>
                                 <small>Lebih mudah bersama SewaSini</small>
@@ -240,71 +242,79 @@
     <!-- Hero SewaSini End -->
 
 
-    <!-- Keunggulan SewaSini Start -->
-    <div class="container-fluid py-5">
-        <div class="container">
-            <div class="row g-4">
+    
+<!-- Keunggulan SewaSini Start -->
+<section class="container-fluid py-5 benefits-section">
+    <div class="container">
 
-                <!-- Keunggulan 1 -->
-                <div class="col-md-6 col-lg-3">
-                    <div class="benefit-card text-center">
-                        <div class="benefit-icon">
-                            <i class="fas fa-info-circle"></i>
-                        </div>
-                        <h5>Informasi Kos Lebih Jelas</h5>
-                        <p>
-                            Dapatkan informasi harga, fasilitas,
-                            lokasi, dan kondisi kos dengan lebih jelas.
-                        </p>
+        <!-- Judul Keunggulan -->
+        <div class="text-center mb-4 benefits-heading">
+            <h4>Mengapa Memilih Sewasini?</h4>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Keunggulan 1 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="benefit-card text-center">
+                    <div class="benefit-icon">
+                        <i class="fas fa-info-circle"></i>
                     </div>
+                    <h5>Informasi Kos Lebih Jelas</h5>
+                    <p>
+                        Dapatkan informasi harga, fasilitas,
+                        lokasi, dan kondisi kos dengan lebih jelas.
+                    </p>
                 </div>
-
-                <!-- Keunggulan 2 -->
-                <div class="col-md-6 col-lg-3">
-                    <div class="benefit-card text-center">
-                        <div class="benefit-icon">
-                            <i class="fas fa-search-location"></i>
-                        </div>
-                        <h5>Pencarian Kos Lebih Mudah</h5>
-                        <p>
-                            Temukan pilihan kos yang sesuai
-                            dengan kebutuhan dan anggaranmu.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Keunggulan 3 -->
-                <div class="col-md-6 col-lg-3">
-                    <div class="benefit-card text-center">
-                        <div class="benefit-icon">
-                            <i class="fas fa-bed"></i>
-                        </div>
-                        <h5>Informasi Ketersediaan Kamar</h5>
-                        <p>
-                            Ketahui informasi kamar kos yang
-                            tersedia sebelum menentukan pilihan.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Keunggulan 4 -->
-                <div class="col-md-6 col-lg-3">
-                    <div class="benefit-card text-center">
-                        <div class="benefit-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <h5>Ulasan dari Penghuni</h5>
-                        <p>
-                            Lihat pengalaman penghuni sebelumnya
-                            sebagai bahan pertimbangan memilih kos.
-                        </p>
-                    </div>
-                </div>
-
             </div>
+
+            <!-- Keunggulan 2 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="benefit-card text-center">
+                    <div class="benefit-icon">
+                        <i class="fas fa-search-location"></i>
+                    </div>
+                    <h5>Pencarian Kos Lebih Mudah</h5>
+                    <p>
+                        Temukan pilihan kos yang sesuai
+                        dengan kebutuhan dan anggaranmu.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Keunggulan 3 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="benefit-card text-center">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h5>Informasi Ketersediaan Kamar</h5>
+                    <p>
+                        Ketahui informasi kamar kos yang
+                        tersedia sebelum menentukan pilihan.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Keunggulan 4 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="benefit-card text-center">
+                    <div class="benefit-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h5>Ulasan dari Penghuni</h5>
+                    <p>
+                        Lihat pengalaman penghuni sebelumnya
+                        sebagai bahan pertimbangan memilih kos.
+                    </p>
+                </div>
+            </div>
+
         </div>
     </div>
-    <!-- Keunggulan SewaSini End -->
+</section>
+<!-- Keunggulan SewaSini End -->
+
 
 
     <!-- Rekomendasi Kos Start -->
@@ -313,7 +323,7 @@
 
 
     <!-- Tentang Kami Start -->
-    <div class="container-fluid py-5" id="tentang">
+    <div class="container-fluid py-5 about-section" id="tentang">
         <div class="container py-5">
             <div class="row align-items-center g-5">
 
@@ -505,19 +515,30 @@
                     </p>
                 </div>
 
-                <!-- Ilustrasi Rumah -->
+                
+               <!-- ILUSTRASI RUMAH -->
                 <div class="col-lg-4 col-md-6">
+
                     <div class="footer-illustration">
+
                         <div class="footer-landscape">
+
                             <div class="footer-sun"></div>
+
                             <i class="fas fa-home footer-house"></i>
+
                             <i class="fas fa-tree footer-tree tree-one"></i>
                             <i class="fas fa-tree footer-tree tree-two"></i>
+
                             <i class="fas fa-star footer-star star-one"></i>
                             <i class="fas fa-star footer-star star-two"></i>
+
                         </div>
+
                     </div>
+
                 </div>
+
 
             </div>
         </div>

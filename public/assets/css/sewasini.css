@@ -1,4 +1,3 @@
-
 /* =================================
    WARNA UTAMA SEWASINI
 ================================= */
@@ -554,48 +553,6 @@ body {
     font-size: 14px;
 }
 
-/* Footer SewaSini */
-.sewasini-footer {
-    background: #75452F;
-    color: #F5F5F5;
-}
-
-.footer-logo {
-    color: #FFFFFF;
-    font-weight: 700;
-}
-
-.footer-logo i {
-    color: #A9CFB1;
-}
-
-.sewasini-footer h5 {
-    color: #A9CFB1;
-    margin-bottom: 20px;
-}
-
-.sewasini-footer p {
-    color: #E8E8E8;
-    line-height: 1.8;
-}
-
-.footer-link {
-    display: block;
-    color: #E8E8E8;
-    text-decoration: none;
-    margin-bottom: 12px;
-    transition: 0.3s;
-}
-
-.footer-link:hover {
-    color: #A9CFB1;
-    padding-left: 5px;
-}
-
-.sewasini-copyright {
-    background: #593321;
-    color: #FFFFFF;
-}
 
 /* Tombol Kembali ke Atas */
 .back-to-top {
@@ -1770,20 +1727,30 @@ body {
    PERBAIKAN UKURAN FOOTER SEWASINI
 =================================== */
 
+
+/* =================================
+   FOOTER SEWASINI - DESKTOP
+================================= */
+
 /* Area utama footer */
 .sewasini-footer .footer-main {
-    min-height: 210px;
-    padding-top: 25px;
-    padding-bottom: 25px;
+    width: 100%;
+    max-width: 1250px;
+    min-height: 170px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    align-items: center;
 }
 
-/* Logo */
+/* Logo SewaSini */
 .sewasini-footer .footer-logo {
     font-size: 32px !important;
     margin-bottom: 10px;
 }
 
-/* Tagline - paksa warna cokelat */
+/* Tagline */
 .sewasini-footer .footer-brand > p {
     color: #75452F !important;
     -webkit-text-fill-color: #75452F !important;
@@ -1819,30 +1786,50 @@ body {
     line-height: 1.5;
 }
 
-/* Ilustrasi */
-.sewasini-footer .footer-illustration {
-    height: 180px;
+/* Area logo rumah */
+.footer-home-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 170px;
+}
+
+/* Ukuran logo rumah */
+.footer-home-icon {
+    width: 220px;
+    height: 170px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-home-icon .fa-home {
+    font-size: 190px;
+    color: #75452F;
+}
+
+.footer-home-icon .fa-heart {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    color: #FFFFFF;
 }
 
 /* Copyright */
 .sewasini-footer .footer-copyright {
     padding: 12px 10px;
+    background-color: #DCEBE0;
 }
 
 .sewasini-footer .footer-copyright p {
     font-size: 13px !important;
+    margin: 0;
+    text-align: center;
 }
 
-/* Tampilan layar kecil */
-@media (max-width: 991px) {
-    .sewasini-footer .footer-main {
-        row-gap: 25px;
-    }
-
-    .sewasini-footer .footer-brand {
-        padding-bottom: 20px;
-    }
-}
 /* Hilangkan lingkaran hijau tombol Login */
 .btn-login-home:focus,
 .btn-login-home:active,
@@ -2295,7 +2282,7 @@ body {
 
 /* FOOTER */
 .sewasini-footer {
-    background: #F3F7F3;
+    background: #ffffff;
     padding-top: 55px;
 }
 
@@ -5980,3 +5967,424 @@ body {
     font-size: 11px;
     margin: 5px 0 0;
 }
+
+/* =================================
+   PENYESUAIAN HOME SESUAI FIGMA
+================================= */
+
+/* Bagian Keunggulan SewaSini */
+.benefits-section {
+    background-color: #FFFFFF !important;
+}
+
+.benefits-heading h4 {
+    color: #75452F;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+/* Bagian Tentang Kami */
+.about-section {
+    background-color: #FFFFFF !important;
+}
+
+
+/* =================================
+   FOOTER SEWASINI - DESKTOP
+================================= */
+
+/* FOOTER */
+.sewasini-footer {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    padding-top: 0 !important;
+}
+
+/* Area isi footer: dibatasi dan dipusatkan */
+.sewasini-footer > .container {
+    width: 100%;
+    max-width: 1500px;
+    padding: 0 30px;
+    margin: 0 auto;
+}
+
+/* Susunan seluruh isi footer */
+.sewasini-footer .footer-main {
+    display: grid !important;
+    grid-template-columns: 1.2fr 0.75fr 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto !important;
+    padding: 20px 0;
+}
+
+/* Menghilangkan pengaruh ukuran kolom Bootstrap */
+.sewasini-footer .footer-main > div {
+    width: auto !important;
+    max-width: none !important;
+    flex: none !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+}
+
+/* Brand SewaSini */
+.sewasini-footer .footer-logo {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.sewasini-footer .footer-brand p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* Navigasi dan kontak */
+.sewasini-footer .footer-navigation h6,
+.sewasini-footer .footer-contact h6 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.sewasini-footer .footer-navigation a,
+.sewasini-footer .footer-contact p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+/* Logo rumah: diperbesar tanpa memperbesar footer */
+.footer-home-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 170px;
+}
+
+.footer-home-icon {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 220px;
+    height: 170px;
+}
+
+.footer-home-icon .fa-home {
+    font-size: 175px;
+    line-height: 1;
+    color: #75452F;
+}
+
+.footer-home-icon .fa-heart {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 38px;
+    color: #FFFFFF;
+}
+
+/* Copyright */
+.sewasini-footer .footer-copyright {
+    background-color: #DCEBE0;
+    padding: 12px;
+    text-align: center;
+}
+
+.sewasini-footer .footer-copyright p {
+    font-size: 15px;
+    margin: 0;
+}
+
+/* =================================
+   HERO FOTO KOS SEWASINI
+================================= */
+
+.hero-photo-wrapper {
+    position: relative;
+    width: 100%;
+    height: 390px;
+    border-radius: 24px;
+    margin-bottom: 0;
+}
+
+.hero-photo {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 24px;
+}
+
+/* Kartu informasi menimpa foto */
+.hero-photo-wrapper .hero-info-card {
+    position: absolute;
+    left: 25px;
+    right: 25px;
+    bottom: 25px;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    background-color: #FFFFFF;
+    padding: 18px 20px;
+    border-radius: 14px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+}
+
+.hero-photo-wrapper .hero-info-card > i {
+    color: #8FB99A;
+    font-size: 27px;
+}
+
+.hero-photo-wrapper .hero-info-card strong {
+    display: block;
+    color: #75452F;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.hero-photo-wrapper .hero-info-card small {
+    display: block;
+    color: #777777;
+    font-size: 14px;
+}
+/* FOOTER */
+.daftar-kos-page .sewasini-footer {
+    background: #FFFFFF !important;
+    padding-top: 20px;
+}
+
+.daftar-kos-page .footer-main {
+    padding-bottom: 25px;
+}
+
+/* Copyright tetap mint */
+.daftar-kos-page .footer-copyright {
+    background-color: #DCEBE0;
+}
+/* TES WARNA FOOTER DAFTAR KOS */
+.sewasini-footer {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    padding-top: 0 !important;
+}
+
+/* FOOTER */
+.sewasini-footer {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    padding-top: 0 !important;
+}
+/* Footer daftar kos: latar putih polos, tanpa hijau */
+.daftar-kos-page .sewasini-footer,
+.daftar-kos-page .footer-main,
+.daftar-kos-page .footer-illustration {
+    background: #FFFFFF !important;
+}
+
+
+/* Hilangkan jarak/margin yang bikin ada pita di atas footer */
+.daftar-kos-page .sewasini-footer {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.daftar-kos-page .daftar-listing-section {
+    background: #FFFFFF;
+    padding-bottom: 40px;
+}
+.daftar-kos-page .daftar-listing-section {
+    background: #FFFFFF;
+}
+ /* GALERI FOTO KOS */
+    .detail-gallery {
+        margin-top: 25px;
+    }
+
+    .gallery-main {
+        position: relative;
+        width: 100%;
+        height: 430px;
+        overflow: hidden;
+        border-radius: 15px;
+        background: #EAF3EC;
+        cursor: zoom-in;
+    }
+
+    .gallery-main img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .gallery-main:hover img {
+        transform: scale(1.02);
+    }
+
+    .gallery-open-label {
+        position: absolute;
+        right: 15px;
+        bottom: 15px;
+        background: rgba(0, 0, 0, 0.65);
+        color: white;
+        padding: 9px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+    }
+
+    .gallery-thumbnails {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .gallery-thumb {
+        height: 105px;
+        border: 3px solid transparent;
+        border-radius: 10px;
+        overflow: hidden;
+        padding: 0;
+        background: #EAF3EC;
+        cursor: pointer;
+    }
+
+    .gallery-thumb.active {
+        border-color: #75452F;
+    }
+
+    .gallery-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* LIGHTBOX */
+    .gallery-lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(0, 0, 0, 0.95);
+        align-items: center;
+        justify-content: center;
+        padding: 65px 80px;
+    }
+
+    .gallery-lightbox.active {
+        display: flex;
+    }
+
+    .lightbox-image-wrapper {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .lightbox-image {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        transform: scale(1);
+        transition: transform 0.2s ease;
+        cursor: grab;
+    }
+
+    .lightbox-image.zoomed {
+        cursor: grab;
+    }
+
+    .lightbox-close,
+    .lightbox-prev,
+    .lightbox-next,
+    .lightbox-zoom {
+        position: absolute;
+        border: none;
+        color: white;
+        background: rgba(255, 255, 255, 0.15);
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        font-size: 19px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-prev:hover,
+    .lightbox-next:hover,
+    .lightbox-zoom:hover {
+        background: #75452F;
+    }
+
+    .lightbox-close {
+        top: 20px;
+        right: 25px;
+    }
+
+    .lightbox-prev {
+        left: 20px;
+        top: 50%;
+    }
+
+    .lightbox-next {
+        right: 20px;
+        top: 50%;
+    }
+
+    .lightbox-controls {
+        position: absolute;
+        bottom: 22px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .lightbox-counter {
+        color: white;
+        font-size: 14px;
+        margin-left: 8px;
+    }
+
+    @media (max-width: 768px) {
+        .gallery-main {
+            height: 280px;
+        }
+
+        .gallery-thumbnails {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .gallery-thumb {
+            height: 75px;
+        }
+
+        .gallery-lightbox {
+            padding: 60px 15px;
+        }
+
+        .lightbox-prev {
+            left: 8px;
+        }
+
+        .lightbox-next {
+            right: 8px;
+        }
+    }

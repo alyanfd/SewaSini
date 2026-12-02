@@ -42,12 +42,19 @@ public function create()
 }
 
     // Menampilkan semua kos pada halaman publik
-    public function daftar()
-    {
-        $kos = Kos::latest()->paginate(6);
+public function daftar()
+{
+    $kos = Kos::latest()->paginate(6);
 
-        return view('daftar-kos', compact('kos'));
+    // Menentukan tujuan tombol Home
+    if (Auth::check() && Auth::user()->jenis_akun === 'pemilik') {
+        $homeUrl = url('/home-pemilik');
+    } else {
+        $homeUrl = url('/');
     }
+
+    return view('daftar-kos', compact('kos', 'homeUrl'));
+}
 
     // Menampilkan detail kos
     public function show($id)

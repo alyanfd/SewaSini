@@ -17,11 +17,17 @@
 <body class="detail-kos-page">
 
     @php
-        $fotoKos = $kos->foto ?? [];
+        $fotoKos = is_array($kos->foto) ? $kos->foto : [];
+
+        $fotoKos = array_values(array_filter($fotoKos));
+
+        $fotoKosUrls = array_map(function ($foto) {
+            return asset('storage/' . $foto);
+        }, $fotoKos);
         $fasilitasKos = $kos->fasilitas ?? [];
         $aturanKos = $kos->aturan ?? [];
 
-        $fotoUtama = is_array($fotoKos) ? ($fotoKos[0] ?? null) : null;
+      
         $jumlahKamarTersedia = (int) ($kos->kamar_tersedia ?? 0);
         $jumlahUlasan = 0;
         $rating = 0;
@@ -100,23 +106,54 @@
             </div>
 
 
-            <!-- FOTO KOS -->
-            <div class="detail-image-wrapper">
+           <!-- GALERI FOTO KOS -->
+<div class="detail-gallery">
 
-                @if ($fotoUtama)
-                    <img src="{{ asset('storage/' . $fotoUtama) }}"
-                        alt="{{ $kos->nama_kos }}">
-                @else
-                    <div class="d-flex align-items-center justify-content-center"
-                        style="min-height: 300px; background-color: #EAF3EC; color: #75452F;">
-                        <div class="text-center">
-                            <i class="fas fa-house fa-3x mb-3"></i>
-                            <p>Foto kos belum tersedia.</p>
-                        </div>
-                    </div>
-                @endif
+    @if (count($fotoKosUrls) > 0)
+
+        <div class="gallery-main" onclick="bukaLightbox(0)">
+            <img
+                id="fotoUtama"
+                src="{{ $fotoKosUrls[0] }}"
+                alt="{{ $kos->nama_kos }}"
+            >
+
+            <div class="gallery-open-label">
+                <i class="fas fa-expand me-1"></i>
+                Lihat semua foto
+            </div>
+        </div>
+
+        @if (count($fotoKosUrls) > 1)
+            <div class="gallery-thumbnails">
+
+                @foreach ($fotoKosUrls as $index => $foto)
+                    <button
+                        type="button"
+                        class="gallery-thumb {{ $index === 0 ? 'active' : '' }}"
+                        onclick="gantiFoto({{ $index }})"
+                        aria-label="Lihat foto {{ $index + 1 }}"
+                    >
+                        <img src="{{ $foto }}" alt="Foto {{ $index + 1 }}">
+                    </button>
+                @endforeach
 
             </div>
+        @endif
+
+    @else
+
+        <div class="d-flex align-items-center justify-content-center"
+            style="min-height: 300px; background-color: #EAF3EC; color: #75452F; border-radius: 15px;">
+            <div class="text-center">
+                <i class="fas fa-house fa-3x mb-3"></i>
+                <p>Foto kos belum tersedia.</p>
+            </div>
+        </div>
+
+    @endif
+
+</div>
 
 
             <!-- INFORMASI DAN PENGAJUAN SEWA -->
@@ -341,7 +378,53 @@
 
         </div>
     </section>
+    <!-- LIGHTBOX GALERI -->
+@if (count($fotoKosUrls) > 0)
+    <div class="gallery-lightbox" id="galleryLightbox">
 
+        <button class="lightbox-close" onclick="tutupLightbox()">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <button class="lightbox-prev" onclick="fotoSebelumnya()">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="lightbox-image-wrapper">
+            <img
+                src="{{ $fotoKosUrls[0] }}"
+                id="lightboxImage"
+                class="lightbox-image"
+                alt="Foto detail {{ $kos->nama_kos }}"
+            >
+        </div>
+
+        <button class="lightbox-next" onclick="fotoBerikutnya()">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="lightbox-controls">
+
+            <button class="lightbox-zoom" onclick="zoomOut()">
+                <i class="fas fa-minus"></i>
+            </button>
+
+            <button class="lightbox-zoom" onclick="zoomIn()">
+                <i class="fas fa-plus"></i>
+            </button>
+
+            <button class="lightbox-zoom" onclick="resetZoom()">
+                <i class="fas fa-undo"></i>
+            </button>
+
+            <span class="lightbox-counter" id="lightboxCounter">
+                1 / {{ count($fotoKosUrls) }}
+            </span>
+
+        </div>
+
+    </div>
+@endif
 
     <!-- FOOTER -->
     <footer class="detail-footer">
@@ -371,6 +454,122 @@
 
 
     <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>
+    <script>
+    const daftarFoto = @json($fotoKosUrls);
 
+    let fotoAktif = 0;
+    let zoomLevel = 1;
+
+    const lightbox = document.getElementById('galleryLightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const fotoUtama = document.getElementById('fotoUtama');
+    const counter = document.getElementById('lightboxCounter');
+
+    // Mengganti foto utama melalui thumbnail
+    function gantiFoto(index) {
+        fotoAktif = index;
+
+        fotoUtama.src = daftarFoto[index];
+
+        document.querySelectorAll('.gallery-thumb').forEach((thumb, i) => {
+            thumb.classList.toggle('active', i === index);
+        });
+    }
+
+    // Membuka lightbox
+    function bukaLightbox(index) {
+        fotoAktif = index;
+
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+
+        tampilkanFotoLightbox();
+    }
+
+    // Menampilkan foto dalam lightbox
+    function tampilkanFotoLightbox() {
+        lightboxImage.src = daftarFoto[fotoAktif];
+
+        counter.textContent =
+            (fotoAktif + 1) + ' / ' + daftarFoto.length;
+
+        resetZoom();
+    }
+
+    // Menutup lightbox
+    function tutupLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // Foto berikutnya
+    function fotoBerikutnya() {
+        fotoAktif = (fotoAktif + 1) % daftarFoto.length;
+
+        tampilkanFotoLightbox();
+        gantiFoto(fotoAktif);
+    }
+
+    // Foto sebelumnya
+    function fotoSebelumnya() {
+        fotoAktif =
+            (fotoAktif - 1 + daftarFoto.length) % daftarFoto.length;
+
+        tampilkanFotoLightbox();
+        gantiFoto(fotoAktif);
+    }
+
+    // Zoom in
+    function zoomIn() {
+        zoomLevel = Math.min(zoomLevel + 0.25, 3);
+        perbaruiZoom();
+    }
+
+    // Zoom out
+    function zoomOut() {
+        zoomLevel = Math.max(zoomLevel - 0.25, 1);
+        perbaruiZoom();
+    }
+
+    // Reset zoom
+    function resetZoom() {
+        zoomLevel = 1;
+        perbaruiZoom();
+    }
+
+    function perbaruiZoom() {
+        lightboxImage.style.transform = `scale(${zoomLevel})`;
+
+        lightboxImage.classList.toggle(
+            'zoomed',
+            zoomLevel > 1
+        );
+    }
+
+    // Navigasi menggunakan keyboard
+    document.addEventListener('keydown', function(event) {
+        if (!lightbox || !lightbox.classList.contains('active')) return;
+
+        if (event.key === 'Escape') {
+            tutupLightbox();
+        }
+
+        if (event.key === 'ArrowRight') {
+            fotoBerikutnya();
+        }
+
+        if (event.key === 'ArrowLeft') {
+            fotoSebelumnya();
+        }
+
+        if (event.key === '+') {
+            zoomIn();
+        }
+
+        if (event.key === '-') {
+            zoomOut();
+        }
+    });
+</script>
 </body>
 </html>

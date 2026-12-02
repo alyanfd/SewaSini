@@ -36,10 +36,6 @@ Route::get('/login', function () {
 Route::post('/login', [AuthController::class, 'login'])
     ->name('login.process');
 
-// Home Pemilik
-Route::get('/home-pemilik', function () {
-    return view('home-pemilik');
-})->name('home.pemilik');
 
 // Tentang Kami
 Route::get('/tentang-kami', function () {
@@ -113,7 +109,21 @@ Route::middleware('auth')->group(function () {
 
         return view('ulasan-pemilik');
     })->name('ulasan.pemilik');
+// PENGELOLAAN PENGAJUAN SEWA OLEH PEMILIK
+Route::get('/pengajuan-sewa-pemilik', [
+    PengajuanSewaController::class,
+    'indexPemilik'
+])->name('pengajuan.pemilik');
 
+Route::patch('/pengajuan-sewa-pemilik/{id}/setujui', [
+    PengajuanSewaController::class,
+    'setujui'
+])->name('pengajuan.setujui');
+
+Route::patch('/pengajuan-sewa-pemilik/{id}/tolak', [
+    PengajuanSewaController::class,
+    'tolak'
+])->name('pengajuan.tolak');
 });
 
 

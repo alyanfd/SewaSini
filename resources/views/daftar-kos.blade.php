@@ -8,7 +8,7 @@
     <title>Daftar Kos - SewaSini</title>
 
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/sewasini.css') }}">
 </head>
@@ -32,7 +32,9 @@
 
                 <div class="navbar-collapse">
                     <div class="navbar-nav mx-auto">
-                        <a href="{{ url('/') }}" class="nav-item nav-link">Home</a>
+                       <a href="{{ $homeUrl }}" class="nav-item nav-link">
+                            Home
+                        </a>
                         <a href="{{ url('/tentang-kami') }}" class="nav-item nav-link">Tentang Kami</a>
                         <a href="{{ route('kos.public') }}" class="nav-item nav-link active">Daftar Kos</a>
                           <a href="{{ url('/kontak') }}" class="nav-item nav-link active">Kontak</a>
@@ -173,19 +175,6 @@
                 </div>
 
                 <div class="daftar-toolbar-actions">
-
-                    <button type="button" class="daftar-toolbar-btn" id="mapViewBtn">
-                        <i class="fas fa-map-marked-alt me-2"></i>
-                        Map View
-                    </button>
-
-                    <button type="button"
-                            class="daftar-toolbar-btn"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#filterKos">
-                        <i class="fas fa-filter me-2"></i>
-                        Filter
-                    </button>
 
                     <select class="form-select daftar-sort" id="sortKos">
                         <option value="">Urutan Default</option>
@@ -462,52 +451,36 @@
 
 
             <!-- PAGINATION -->
-            @if ($kos->hasPages())
+           <div class="daftar-pagination" id="paginationKos">
 
-                <div class="daftar-pagination" id="paginationKos">
-
-                    @if ($kos->onFirstPage())
-
-                        <span class="page-item-custom disabled">
-                            <i class="fas fa-chevron-left"></i>
-                        </span>
-
-                    @else
-
-                        <a href="{{ $kos->previousPageUrl() }}" class="page-item-custom">
-                            <i class="fas fa-chevron-left"></i>
-                        </a>
-
-                    @endif
-
-
-                    @for ($i = 1; $i <= $kos->lastPage(); $i++)
-
-                        <a href="{{ $kos->url($i) }}"
-                           class="page-item-custom {{ $kos->currentPage() == $i ? 'active' : '' }}">
-                            {{ $i }}
-                        </a>
-
-                    @endfor
-
-
-                    @if ($kos->hasMorePages())
-
-                        <a href="{{ $kos->nextPageUrl() }}" class="page-item-custom">
-                            <i class="fas fa-chevron-right"></i>
-                        </a>
-
-                    @else
-
-                        <span class="page-item-custom disabled">
-                            <i class="fas fa-chevron-right"></i>
-                        </span>
-
-                    @endif
-
-                </div>
-
+            @if ($kos->onFirstPage())
+                <span class="page-item-custom disabled">
+                    <i class="fas fa-chevron-left"></i>
+                </span>
+            @else
+                <a href="{{ $kos->previousPageUrl() }}" class="page-item-custom">
+                    <i class="fas fa-chevron-left"></i>
+                </a>
             @endif
+
+            @for ($i = 1; $i <= max(1, $kos->lastPage()); $i++)
+                <a href="{{ $kos->url($i) }}"
+                class="page-item-custom {{ $kos->currentPage() == $i ? 'active' : '' }}">
+                    {{ $i }}
+                </a>
+            @endfor
+
+            @if ($kos->hasMorePages())
+                <a href="{{ $kos->nextPageUrl() }}" class="page-item-custom">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            @else
+                <span class="page-item-custom disabled">
+                    <i class="fas fa-chevron-right"></i>
+                </span>
+            @endif
+
+        </div>
             <!-- PAGINATION END -->
 
         </div>
@@ -515,94 +488,61 @@
     <!-- LISTING END -->
 
 
-    <!-- FOOTER -->
-    <footer class="sewasini-footer">
-
+    <!-- FOOTER SEWASINI -->
+    <div class="container-fluid sewasini-footer" id="kontak">
         <div class="container">
 
             <div class="row footer-main align-items-center">
 
                 <div class="col-lg-3 col-md-6 footer-brand">
+                    <h2 class="footer-logo">
+                        <i class="fas fa-house-user"></i> SewaSini
+                    </h2>
 
-                    <h3 class="footer-logo">
-                        <i class="fas fa-home me-2"></i>
-                        SewaSini
-                    </h3>
-
-                    <p>
-                        Temukan tempat tinggal nyaman dan sesuai kebutuhanmu
-                        bersama SewaSini.
-                    </p>
+                    <p>Cari kos, lebih mudah bersama SewaSini!</p>
 
                     <div class="footer-social">
                         <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
                     </div>
-
                 </div>
 
                 <div class="col-lg-2 col-md-6 footer-navigation">
-
                     <h6>Navigasi</h6>
-
-                    <a href="{{ url('/') }}">Home</a>
+                    <a href="{{ url('/') }}">Beranda</a>
+                    <a href="{{ url('/tentang-kami') }}">Tentang Kami</a>
                     <a href="{{ route('kos.public') }}">Daftar Kos</a>
-                    <a href="{{ url('/#tentang') }}">Tentang Kami</a>
-                    <a href="{{ url('/#kontak') }}">Kontak</a>
-
+                    <a href="{{ url('/kontak') }}">Kontak</a>
                 </div>
 
                 <div class="col-lg-3 col-md-6 footer-contact">
-
-                    <h6>Hubungi Kami</h6>
-
-                    <p>
-                        <i class="fas fa-map-marker-alt me-2"></i>
-                        Pekanbaru, Riau
-                    </p>
-
-                    <p>
-                        <i class="fas fa-envelope me-2"></i>
-                        sew asini@example.com
-                    </p>
-
-                    <p>
-                        <i class="fas fa-phone me-2"></i>
-                        08xxxxxxxxxx
-                    </p>
-
+                    <h6>Kontak Kami</h6>
+                    <p><i class="fas fa-envelope"></i> support@sewasini.id</p>
+                    <p><i class="fas fa-phone"></i> +62 812 3456 7890</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Pekanbaru, Riau</p>
                 </div>
 
                 <div class="col-lg-4 col-md-6">
-
                     <div class="footer-illustration">
-
                         <div class="footer-landscape">
-
                             <div class="footer-sun"></div>
-
                             <i class="fas fa-home footer-house"></i>
                             <i class="fas fa-tree footer-tree tree-one"></i>
                             <i class="fas fa-tree footer-tree tree-two"></i>
                             <i class="fas fa-star footer-star star-one"></i>
                             <i class="fas fa-star footer-star star-two"></i>
-
                         </div>
-
                     </div>
-
                 </div>
 
             </div>
-
         </div>
 
         <div class="footer-copyright">
-            <p>© 2026 SewaSini. Semua Hak Dilindungi.</p>
+            <p>© 2026 SewaSini. Semua hak dilindungi.</p>
         </div>
-
-    </footer>
+    </div>
     <!-- FOOTER END -->
 
 </div>
@@ -847,10 +787,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Pagination
         if (pagination) {
-
             pagination.style.display =
                 hasil.length === 0 ? 'none' : 'flex';
-
         }
 
     }

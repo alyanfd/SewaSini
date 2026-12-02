@@ -6,7 +6,7 @@ use App\Models\Kos;
 use App\Models\PengajuanSewa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-
+use Illuminate\Support\Facades\DB;
 class PengajuanSewaController extends Controller
 {
     // Menampilkan formulir pengajuan sewa
@@ -69,4 +69,69 @@ class PengajuanSewaController extends Controller
         return redirect()->route('pengajuan.create', $kos->id)
             ->with('success', 'Pengajuan sewa berhasil dikirim. Silakan tunggu konfirmasi dari pemilik kos.');
     }
+
+public function indexPemilik()
+{
+    abort_unless(Auth::user()->jenis_akun === 'pemilik', 403);
+
+    $pengajuan = PengajuanSewa::with(['user', 'kos'])
+        ->whereHas('kos', function ($query) {
+            $query->where('user_id', Auth::id());
+        })
+        ->latest()
+        ->get();
+
+    return view('pengajuan-sewa-pemilik', compact('pengajuan'));
+}
+
+public function setujui($id)
+{
+    abort_unless(Auth::user()->jenis_akun === 'pemilik', 403);
+
+    DB::transaction(function () use ($id) {
+        $pengajuan = PengajuanSewa::lockForUpdate()
+            ->findOrFail($id);
+
+        $kos = Kos::lockForUpdate()
+            ->findOrFail($pengajuan->kos_id);
+
+        abort_unless($kos->user_id === Auth::id(), 403);
+
+        if ($pengajuan->status !== 'menunggu') {
+            abort(403, 'Pengajuan sudah diproses.');
+        }
+
+        if ((int) $kos->kamar_tersedia <= 0) {
+            throw new \RuntimeException('Kamar kos sudah penuh.');
+        }
+
+        $pengajuan->update([
+            'status' => 'disetujui',
+        ]);
+
+        $kos->decrement('kamar_tersedia');
+    });
+
+    return back()->with('success', 'Pengajuan berhasil disetujui.');
+}
+
+public function tolak($id)
+{
+    abort_unless(Auth::user()->jenis_akun === 'pemilik', 403);
+
+    $pengajuan = PengajuanSewa::with('kos')->findOrFail($id);
+
+    abort_unless($pengajuan->kos->user_id === Auth::id(), 403);
+
+    if ($pengajuan->status !== 'menunggu') {
+        return back()->with('error', 'Pengajuan sudah diproses.');
+    }
+
+    $pengajuan->update([
+        'status' => 'ditolak',
+    ]);
+
+    return back()->with('success', 'Pengajuan berhasil ditolak.');
+}
+
 }

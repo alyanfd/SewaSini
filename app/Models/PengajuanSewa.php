@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
+use Illuminate\Database\Eloquent\Relations\HasOne;
 class PengajuanSewa extends Model
 {
     protected $table = 'pengajuan_sewa';
@@ -35,4 +35,8 @@ class PengajuanSewa extends Model
     {
         return $this->belongsTo(Kos::class);
     }
+    public function ulasan(): HasOne
+{
+    return $this->hasOne(Ulasan::class);
+}
 }
