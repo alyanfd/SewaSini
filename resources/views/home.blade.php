@@ -53,82 +53,147 @@
     <!-- Spinner End -->
 
 
-    <!-- Navbar SewaSini -->
-    <div class="container-fluid fixed-top bg-white shadow-sm">
-        <div class="container px-0">
+    
+<!-- Navbar SewaSini -->
+<div class="container-fluid fixed-top bg-white shadow-sm">
+    <div class="container px-0">
 
-            <nav class="navbar navbar-expand navbar-light bg-white py-3">
+        <nav class="navbar navbar-expand navbar-light bg-white py-3">
 
-                <!-- Logo SewaSini -->
-                <a href="{{ $homeUrl }}" class="navbar-brand">
-                    <h1 class="m-0 d-flex align-items-center"
-                        style="color: #75452F; font-weight: 700;">
+            <!-- Logo SewaSini -->
+            <a href="{{ $homeUrl }}" class="navbar-brand">
+                <h1 class="m-0 d-flex align-items-center"
+                    style="color: #75452F; font-weight: 700;">
 
-                        <i class="fas fa-home me-2"
-                            style="color: #8FB99A;"></i>
+                    <i class="fas fa-home me-2"
+                       style="color: #8FB99A;"></i>
 
-                        SewaSini
-                    </h1>
-                </a>
+                    SewaSini
+                </h1>
+            </a>
 
-                <!-- Menu Navbar -->
-                <div class="navbar-collapse">
+            <!-- Menu Navbar -->
+            <div class="navbar-collapse">
 
-                    <div class="navbar-nav mx-auto">
+                <div class="navbar-nav mx-auto">
 
-                        <a href="{{ $homeUrl }}" class="nav-item nav-link active">
-                            Home
-                        </a>
+                    <a href="{{ $homeUrl }}" class="nav-item nav-link active">
+                        Home
+                    </a>
 
-                        <a href="{{ route('tentang.kami') }}" class="nav-item nav-link">
-                            Tentang Kami
-                        </a>
+                    <a href="{{ route('tentang.kami') }}" class="nav-item nav-link">
+                        Tentang Kami
+                    </a>
 
-                        <a href="{{ route('kos.public') }}" class="nav-item nav-link">
-                            Daftar Kos
-                        </a>
+                    <a href="{{ route('kos.public') }}" class="nav-item nav-link">
+                        Daftar Kos
+                    </a>
 
-                        <a href="{{ route('kontak') }}" class="nav-item nav-link">
-                            Kontak
-                        </a>
-
-                    </div>
-
-                    <!-- Akun Pengguna -->
-                    <div class="d-flex align-items-center gap-2">
-
-                        @auth
-
-                            <span style="color: #75452F;">
-                                <i class="fas fa-user-circle me-1"></i>
-                                {{ $user->name }}
-                            </span>
-
-                        @else
-
-                            <a href="{{ route('login') }}"
-                                class="btn btn-login-home rounded-pill px-4">
-                                Login
-                            </a>
-
-                            <a href="{{ url('/daftar-akun') }}"
-                                class="btn rounded-pill px-4"
-                                style="background-color: #75452F; color: white;">
-                                Daftar Akun
-                            </a>
-
-                        @endauth
-
-                    </div>
+                    <a href="{{ route('kontak') }}" class="nav-item nav-link">
+                        Kontak
+                    </a>
 
                 </div>
 
-            </nav>
+                <!-- AKUN PENGGUNA -->
+                <div class="d-flex align-items-center gap-2">
 
-        </div>
+                    @guest
+
+                        <!-- Jika Belum Login -->
+                        <a href="{{ route('login') }}"
+                           class="btn btn-login-home rounded-pill px-4">
+                            Login
+                        </a>
+
+                        <a href="{{ url('/daftar-akun') }}"
+                           class="btn rounded-pill px-4"
+                           style="background-color: #75452F; color: white;">
+                            Daftar Akun
+                        </a>
+
+                    @endguest                 
+                    @auth
+                        <div class="dropdown profil-dropdown">
+
+                            <!-- Tombol Profil -->
+                            <button class="profil-dropdown-btn"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+
+                                <i class="fas fa-user-circle profil-user-icon"></i>
+
+                                <span>{{ $user->name }}</span>
+
+                                <i class="fas fa-chevron-down profil-chevron"></i>
+                            </button>
+
+                            <!-- Isi Dropdown -->
+                            <ul class="dropdown-menu dropdown-menu-end profil-dropdown-menu">
+
+                                <!-- Dashboard -->
+                                <li>
+                                    @if ($user->jenis_akun === 'pemilik')
+                                        <a href="{{ route('dashboard.pemilik') }}"
+                                        class="profil-menu-item">
+                                            <i class="fas fa-th-large"></i>
+                                            <span>Dashboard Pemilik</span>
+                                        </a>
+
+                                    @elseif ($user->jenis_akun === 'penyewa')
+                                        <a href="{{ url('/dashboard-penyewa') }}"
+                                        class="profil-menu-item">
+                                            <i class="fas fa-th-large"></i>
+                                            <span>Dashboard Penyewa</span>
+                                        </a>
+                                    @endif
+                                </li>
+
+                                <!-- Login Terakhir -->
+                                <li>
+                                    <div class="profil-login-info">
+
+                                        <i class="fas fa-clock"></i>
+
+                                        <div>
+                                            <small>Login terakhir:</small>
+
+                                            <span>
+                                                {{ $user->last_login_at
+                                                    ? \Carbon\Carbon::parse($user->last_login_at)->format('d-m-Y H:i')
+                                                    : 'Belum tersedia' }}
+                                            </span>
+                                        </div>
+
+                                    </div>
+                                </li>
+
+                                <li>
+                                    <hr class="profil-divider">
+                                </li>
+
+                                <!-- Logout -->
+                                <li>
+                                    <form action="{{ route('logout') }}" method="POST">
+                                        @csrf
+
+                                        <button type="submit" class="profil-logout">
+                                            <i class="fas fa-sign-out-alt"></i>
+                                            <span>Logout</span>
+                                        </button>
+                                    </form>
+                                </li>
+
+                            </ul>
+                        </div>
+                    @endauth
+                </div>
+            </div>
+        </nav>
     </div>
-    <!-- Navbar SewaSini End -->
-
+</div>
+<!-- Navbar SewaSini End -->
 
     <!-- Hero SewaSini Start -->
     <section class="sewasini-hero">

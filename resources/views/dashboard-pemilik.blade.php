@@ -761,13 +761,17 @@
                 <i class="fas fa-building"></i>
                 <span>Kelola Kos</span>
             </a>
-
+            <a href="{{ route('pengajuan.pemilik') }}"
+            class="kelola-link {{ request()->routeIs('pengajuan.pemilik') ? 'active' : '' }}">
+                <i class="fas fa-file-alt"></i>
+                <span>Pengajuan Sewa</span>
+            </a>
             <a href="{{ route('ulasan.pemilik') }}" class="owner-menu-link">
                 <i class="fas fa-star"></i>
                 <span>Ulasan</span>
             </a>
 
-            <a href="#" class="sidebar-link">
+            <a href="{{ route('keuangan.pemilik') }}" class="kelola-link">
                 <i class="fas fa-wallet"></i>
                 <span>Keuangan</span>
             </a>
@@ -957,10 +961,11 @@
                                         </td>
 
                                         <td>
-                                            <a href="#" class="btn-tinjau">
+                                            <a href="{{ route('pengajuan.pemilik') }}" class="btn-tinjau">
                                                 Tinjau
                                                 <i class="fas fa-arrow-right ms-1"></i>
                                             </a>
+                                            
                                         </td>
                                     </tr>
 

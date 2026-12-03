@@ -6,6 +6,7 @@ namespace App\Models;
 
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -19,11 +20,6 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -31,8 +27,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-   public function ulasans(): HasMany
-{
-    return $this->hasMany(Ulasan::class);
-}
+
+    public function ulasans(): HasMany
+    {
+        return $this->hasMany(Ulasan::class);
+    }
+
+    public function rekeningPemilik(): HasOne
+    {
+        return $this->hasOne(RekeningPemilik::class, 'user_id');
+    }
 }

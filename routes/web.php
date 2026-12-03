@@ -1,11 +1,13 @@
 
 <?php
 use App\Models\Kos;
+use App\Http\Controllers\PenyewaDashboardController;
 use App\Http\Controllers\PengajuanSewaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\KosController;
+use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PemilikDashboardController;
 use App\Http\Controllers\Admin\AdminAuthController;
 
@@ -61,6 +63,53 @@ Route::get('/detail-kos/{id}', [KosController::class, 'show'])
 // ===============================
 
 Route::middleware('auth')->group(function () {
+    Route::get('/dashboard-penyewa', [PenyewaDashboardController::class, 'index'])
+    ->name('dashboard.penyewa');
+    Route::get('/pengajuan-saya', [PengajuanSewaController::class, 'indexPenyewa'])
+    ->name('pengajuan.penyewa');
+    Route::get('/pembayaran-saya', [PenyewaDashboardController::class, 'pembayaran'])
+    ->name('pembayaran.penyewa');
+    Route::get('/edit-profile', [ProfileController::class, 'edit'])
+    ->name('profile.edit');
+// PEMBAYARAN PENYEWA
+Route::get('/pembayaran-saya', [
+    PenyewaDashboardController::class,
+    'pembayaran'
+])->name('pembayaran.penyewa');
+
+Route::get('/pembayaran/{id}/form', [
+    PembayaranController::class,
+    'form'
+])->name('pembayaran.form');
+
+Route::post('/pembayaran/{id}/upload', [
+    PembayaranController::class,
+    'upload'
+])->name('pembayaran.upload');
+
+
+// KEUANGAN PEMILIK
+Route::get('/keuangan-pemilik', [
+    PembayaranController::class,
+    'keuangan'
+])->name('keuangan.pemilik');
+
+Route::post('/keuangan-pemilik/rekening', [
+    PembayaranController::class,
+    'simpanRekening'
+])->name('rekening.pemilik.simpan');
+
+Route::patch('/keuangan-pemilik/{id}/konfirmasi', [
+    PembayaranController::class,
+    'konfirmasi'
+])->name('pembayaran.konfirmasi');
+
+Route::patch('/keuangan-pemilik/{id}/tolak', [
+    PembayaranController::class,
+    'tolak'
+])->name('pembayaran.tolak');
+Route::put('/edit-profile', [ProfileController::class, 'update'])
+    ->name('profile.update');
     // Home Pemilik
     Route::get('/home-pemilik', function () {
         $kos = Kos::latest()->take(4)->get();

@@ -54,18 +54,29 @@
                         <a href="{{ url('/#kontak') }}" class="nav-item nav-link">Kontak</a>
                     </div>
 
-                    <div class="d-flex align-items-center gap-2">
-                        <a href="{{ url('/login') }}"
-                            class="btn btn-login-home rounded-pill px-4">
-                            Login
-                        </a>
+                    
+               @guest
+                    <a href="{{ route('login') }}" class="btn btn-login-home rounded-pill px-4">
+                        Login
+                    </a>
 
-                        <a href="{{ url('/daftar-akun') }}"
-                            class="btn rounded-pill px-4"
-                            style="background-color: #75452F; color: white;">
-                            Daftar Akun
-                        </a>
-                    </div>
+                    <a href="{{ url('/daftar-akun') }}"
+                    class="btn rounded-pill px-4"
+                    style="background-color: #75452F; color: white;">
+                        Daftar Akun
+                    </a>
+                @endguest
+
+@auth
+    <div class="d-flex align-items-center gap-2"
+         style="color: #75452F; font-size: 16px;">
+
+        <i class="fas fa-user-circle"></i>
+        <span>{{ auth()->user()->name }}</span>
+
+    </div>
+@endauth
+
                 </div>
 
             </nav>

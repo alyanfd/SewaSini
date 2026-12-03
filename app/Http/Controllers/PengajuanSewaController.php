@@ -1,7 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\Pembayaran;
+use Carbon\Carbon;
 use App\Models\Kos;
 use App\Models\PengajuanSewa;
 use Illuminate\Http\Request;
@@ -84,16 +85,16 @@ public function indexPemilik()
     return view('pengajuan-sewa-pemilik', compact('pengajuan'));
 }
 
+
 public function setujui($id)
 {
     abort_unless(Auth::user()->jenis_akun === 'pemilik', 403);
 
     DB::transaction(function () use ($id) {
-        $pengajuan = PengajuanSewa::lockForUpdate()
-            ->findOrFail($id);
 
-        $kos = Kos::lockForUpdate()
-            ->findOrFail($pengajuan->kos_id);
+        $pengajuan = PengajuanSewa::lockForUpdate()->findOrFail($id);
+
+        $kos = Kos::lockForUpdate()->findOrFail($pengajuan->kos_id);
 
         abort_unless($kos->user_id === Auth::id(), 403);
 
@@ -105,15 +106,76 @@ public function setujui($id)
             throw new \RuntimeException('Kamar kos sudah penuh.');
         }
 
+        // Menyetujui pengajuan
         $pengajuan->update([
-            'status' => 'disetujui',
+            'status' => 'disetujui'
         ]);
 
+        // Mengurangi kamar tersedia
         $kos->decrement('kamar_tersedia');
+
+        // Membuat tagihan pertama
+        $tanggalMulai = Carbon::parse($pengajuan->tanggal_mulai);
+
+        $periode = $kos->periode_sewa === 'tahunan'
+            ? 'tahunan'
+            : 'bulanan';
+
+        if ($periode === 'tahunan') {
+            $tanggalSelesai = $tanggalMulai->copy()
+                ->addYearNoOverflow()
+                ->subDay();
+        } else {
+            $tanggalSelesai = $tanggalMulai->copy()
+                ->addMonthNoOverflow()
+                ->subDay();
+        }
+
+        Pembayaran::create([
+            'pengajuan_sewa_id' => $pengajuan->id,
+            'periode_ke' => 1,
+            'tanggal_mulai' => $tanggalMulai,
+            'tanggal_selesai' => $tanggalSelesai,
+            'tanggal_jatuh_tempo' => $tanggalMulai,
+            'nominal' => $kos->harga,
+            'status' => 'belum_dibayar',
+        ]);
+
     });
 
-    return back()->with('success', 'Pengajuan berhasil disetujui.');
+    return back()->with(
+        'success',
+        'Pengajuan berhasil disetujui. Tagihan pertama sudah dibuat untuk penyewa.'
+    );
+    $tanggalMulai = Carbon::parse($pengajuan->tanggal_mulai);
+
+if ($kos->periode_sewa === 'tahunan') {
+    $tanggalSelesai = $tanggalMulai
+        ->copy()
+        ->addYearNoOverflow()
+        ->subDay();
+} else {
+    $tanggalSelesai = $tanggalMulai
+        ->copy()
+        ->addMonthNoOverflow()
+        ->subDay();
 }
+
+Pembayaran::firstOrCreate(
+    [
+        'pengajuan_sewa_id' => $pengajuan->id,
+        'periode_ke' => 1,
+    ],
+    [
+        'tanggal_mulai' => $tanggalMulai,
+        'tanggal_selesai' => $tanggalSelesai,
+        'tanggal_jatuh_tempo' => $tanggalMulai,
+        'nominal' => $kos->harga,
+        'status' => 'belum_dibayar',
+    ]
+);
+}
+
 
 public function tolak($id)
 {
@@ -133,5 +195,15 @@ public function tolak($id)
 
     return back()->with('success', 'Pengajuan berhasil ditolak.');
 }
+public function indexPenyewa()
+{
+    abort_unless(Auth::user()->jenis_akun === 'penyewa', 403);
 
+    $pengajuan = PengajuanSewa::with(['kos', 'pembayarans'])
+        ->where('user_id', Auth::id())
+        ->latest()
+        ->first();
+
+    return view('pengajuan-penyewa', compact('pengajuan'));
+}
 }

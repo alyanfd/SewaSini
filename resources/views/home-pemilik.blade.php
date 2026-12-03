@@ -189,12 +189,12 @@
     <!-- NAVBAR END -->
 
 
-    <!-- HERO -->
+    <!-- Hero SewaSini Start -->
     <section class="sewasini-hero">
         <div class="container">
-
             <div class="row align-items-center">
 
+                <!-- Bagian Kiri: Judul dan Deskripsi -->
                 <div class="col-lg-7">
                     <div class="hero-content">
 
@@ -221,19 +221,22 @@
 
                     </div>
                 </div>
-
+                
+                <!-- Bagian Kanan: Foto Kos -->
                 <div class="col-lg-5">
-                    <div class="hero-illustration">
+                    <div class="hero-photo-wrapper">
 
-                        <div class="hero-house-icon">
-                            <i class="fas fa-house-user"></i>
-                        </div>
+                        <!-- Foto Kos -->
+                        <img
+                            src="{{ asset('assets/img/kos-1.png') }}"
+                            alt="Foto Kos SewaSini"
+                            class="hero-photo"
+                        >
 
-                        <div class="hero-decoration decoration-one"></div>
-                        <div class="hero-decoration decoration-two"></div>
-
+                        <!-- Kartu Informasi yang Menimpa Foto -->
                         <div class="hero-info-card">
                             <i class="fas fa-map-marker-alt"></i>
+
                             <div>
                                 <strong>Temukan Kos Impianmu</strong>
                                 <small>Lebih mudah bersama SewaSini</small>
@@ -259,7 +262,8 @@
                         <label class="form-label">Nama Kos</label>
                         <div class="search-input">
                             <i class="fas fa-search"></i>
-                            <input type="text" class="form-control" placeholder="Masukkan nama kos">
+                            <input type="text" class="form-control"
+                                placeholder="Masukkan nama kos">
                         </div>
                     </div>
 
@@ -267,7 +271,8 @@
                         <label class="form-label">Lokasi</label>
                         <div class="search-input">
                             <i class="fas fa-map-marker-alt"></i>
-                            <input type="text" class="form-control" placeholder="Masukkan lokasi">
+                            <input type="text" class="form-control"
+                                placeholder="Masukkan lokasi">
                         </div>
                     </div>
 
@@ -283,18 +288,17 @@
                     </div>
 
                     <div class="col-lg-2">
-                        <a href="{{ route('kos.public') }}" class="btn btn-sewasini w-100">
+                        <button type="button" class="btn btn-sewasini w-100">
                             Cari Kos
-                        </a>
+                        </button>
                     </div>
 
                 </div>
-
             </div>
 
         </div>
     </section>
-    <!-- HERO END -->
+    <!-- Hero SewaSini End -->
 
 
     <!-- KEUNGGULAN -->
