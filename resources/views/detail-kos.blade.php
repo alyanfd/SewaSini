@@ -29,8 +29,6 @@
 
       
         $jumlahKamarTersedia = (int) ($kos->kamar_tersedia ?? 0);
-        $jumlahUlasan = 0;
-        $rating = 0;
     @endphp
 
     <!-- NAVBAR -->
@@ -316,76 +314,199 @@
             </div>
 
 
-            <!-- ULASAN PENGHUNI -->
-            <div class="detail-review-section">
+           
+<!-- ULASAN PENGHUNI -->
+<div class="detail-review-section">
 
-                <div class="review-heading">
-                    <div>
-                        <h3>Ulasan Penghuni</h3>
-                        <p>Pengalaman dari orang yang pernah menyewa kos ini.</p>
-                    </div>
+    <div class="review-heading">
+        <div>
+            <h3>Ulasan Penghuni</h3>
+            <p>Pengalaman dari orang yang pernah menyewa kos ini.</p>
+        </div>
 
-                    <div class="review-total">
-                        <i class="fas fa-star"></i>
-                        {{ number_format($rating, 1) }} / 5
-                    </div>
+        <div class="review-total">
+            <i class="fas fa-star"></i>
+            {{ number_format($rating, 1) }} / 5
+            ({{ $jumlahUlasan }} ulasan)
+        </div>
+    </div>
+
+    {{-- PESAN BERHASIL --}}
+    @if (session('success_ulasan'))
+        <div class="alert alert-success">
+            {{ session('success_ulasan') }}
+        </div>
+    @endif
+
+    {{-- PESAN GAGAL --}}
+    @if (session('error_ulasan'))
+        <div class="alert alert-danger">
+            {{ session('error_ulasan') }}
+        </div>
+    @endif
+
+    {{-- DAFTAR ULASAN --}}
+    <div class="review-list">
+
+        @forelse ($ulasan as $item)
+
+            <div class="review-card mb-3">
+
+                <div class="review-stars">
+                    @for ($i = 1; $i <= 5; $i++)
+                        @if ($i <= $item->rating)
+                            <i class="fas fa-star"></i>
+                        @else
+                            <i class="far fa-star"></i>
+                        @endif
+                    @endfor
                 </div>
 
-                <div class="review-list">
+                <p>{{ $item->komentar }}</p>
 
-                    <p>Belum ada ulasan untuk kos ini.</p>
+                <h5>
+                    {{ $item->penyewa->name ?? 'Penyewa' }}
+                </h5>
 
-                </div>
-                @if (session('buka_form_ulasan'))
-                    <div class="write-review-form" id="form-ulasan">
-                        <h4>Tulis Ulasan</h4>
+                <small>
+                    {{ $item->created_at->format('d F Y') }}
+                </small>
 
-                        <p>Bagikan pengalamanmu selama tinggal di kos ini.</p>
-
-                        <form>
-                            <div class="mb-3">
-                                <label class="form-label">Rating</label>
-                                <select class="form-select" name="rating">
-                                    <option value="">Pilih rating</option>
-                                    <option value="5">5 - Sangat Baik</option>
-                                    <option value="4">4 - Baik</option>
-                                    <option value="3">3 - Cukup</option>
-                                    <option value="2">2 - Kurang</option>
-                                    <option value="1">1 - Buruk</option>
-                                </select>
-                            </div>
-
-                            <div class="mb-3">
-                                <label class="form-label">Ulasan</label>
-                                <textarea class="form-control" name="komentar"
-                                    rows="4" placeholder="Ceritakan pengalamanmu..."></textarea>
-                            </div>
-
-                            <button type="button" class="btn btn-write-review" disabled>
-                                Kirim Ulasan
-                            </button>
-                            <small class="d-block mt-2 text-muted">
-                                Pengiriman ulasan belum dihubungkan ke database.
-                            </small>
-                        </form>
+                @if ($item->balasan)
+                    <div class="mt-3">
+                        <strong>Balasan Pemilik:</strong>
+                        <p>{{ $item->balasan }}</p>
                     </div>
                 @endif
 
+            </div>
 
-                <!-- TOMBOL TULIS ULASAN -->
-                <div class="write-review-box">
-                    <div>
-                        <h5>Pernah tinggal di kos ini?</h5>
-                        <p>Bagikan pengalamanmu untuk membantu calon penyewa lainnya.</p>
+        @empty
+
+            <p>Belum ada ulasan untuk kos ini.</p>
+
+        @endforelse
+
+    </div>
+
+    {{-- FORM TULIS ULASAN --}}
+    @if (session('buka_form_ulasan') || $errors->any())
+
+        @if ($bolehMengulas)
+
+            <div class="write-review-form" id="form-ulasan">
+
+                <h4>Tulis Ulasan</h4>
+                <p>Bagikan pengalamanmu selama tinggal di kos ini.</p>
+
+                <form action="{{ route('ulasan.store', $kos->id) }}"
+                    method="POST">
+
+                    @csrf
+
+                    <div class="mb-3">
+                        <label class="form-label">Rating</label>
+
+                        <select class="form-select" name="rating" required>
+                            <option value="">Pilih rating</option>
+
+                            <option value="5" {{ old('rating') == 5 ? 'selected' : '' }}>
+                                5 - Sangat Baik
+                            </option>
+
+                            <option value="4" {{ old('rating') == 4 ? 'selected' : '' }}>
+                                4 - Baik
+                            </option>
+
+                            <option value="3" {{ old('rating') == 3 ? 'selected' : '' }}>
+                                3 - Cukup
+                            </option>
+
+                            <option value="2" {{ old('rating') == 2 ? 'selected' : '' }}>
+                                2 - Kurang
+                            </option>
+
+                            <option value="1" {{ old('rating') == 1 ? 'selected' : '' }}>
+                                1 - Buruk
+                            </option>
+                        </select>
+
+                        @error('rating')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
                     </div>
 
-                    <a href="{{ route('ulasan.create', $kos->id) }}" class="btn btn-write-review">
-                        <i class="fas fa-pen me-2"></i>
-                        Tulis Ulasan
-                    </a>
-                </div>
+                    <div class="mb-3">
+                        <label class="form-label">Ulasan</label>
+
+                        <textarea
+                            class="form-control"
+                            name="komentar"
+                            rows="4"
+                            placeholder="Ceritakan pengalamanmu..."
+                            required
+                        >{{ old('komentar') }}</textarea>
+
+                        @error('komentar')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
+                    </div>
+
+                    <button type="submit" class="btn btn-write-review">
+                        Kirim Ulasan
+                    </button>
+
+                </form>
 
             </div>
+
+        @endif
+
+    @endif
+
+    {{-- TOMBOL TULIS ULASAN --}}
+    <div class="write-review-box">
+
+        <div>
+            <h5>Pernah tinggal di kos ini?</h5>
+            <p>Bagikan pengalamanmu untuk membantu calon penyewa lainnya.</p>
+        </div>
+
+        @if (!Auth::check())
+
+            <a href="{{ route('login') }}" class="btn btn-write-review">
+                <i class="fas fa-sign-in-alt me-2"></i>
+                Login untuk Mengulas
+            </a>
+
+        @elseif ($bolehMengulas)
+
+            <a href="{{ route('ulasan.create', $kos->id) }}"
+                class="btn btn-write-review">
+                <i class="fas fa-pen me-2"></i>
+                Tulis Ulasan
+            </a>
+
+        @elseif ($sudahMengulas)
+
+            <button class="btn btn-write-review" disabled>
+                <i class="fas fa-check me-2"></i>
+                Sudah Mengulas
+            </button>
+
+        @else
+
+            <button class="btn btn-write-review" disabled>
+                <i class="fas fa-lock me-2"></i>
+                Khusus Penyewa
+            </button>
+
+        @endif
+
+    </div>
+
+</div>
+
 
         </div>
     </section>
@@ -438,30 +559,105 @@
 @endif
 
     <!-- FOOTER -->
-    <footer class="detail-footer">
+    <!-- FOOTER SEWASINI -->
+    <div class="container-fluid sewasini-footer" id="kontak">
+
         <div class="container">
-            <div class="row align-items-center">
 
-                <div class="col-md-6">
-                    <h3>
-                        <i class="fas fa-home"></i>
-                        SewaSini
-                    </h3>
+            <div class="row footer-main align-items-center">
 
-                    <p>
-                        Temukan kos yang nyaman dan sesuai dengan kebutuhanmu.
-                    </p>
+                <!-- LOGO DAN SOSIAL MEDIA -->
+                <div class="col-lg-3 col-md-6 footer-brand">
+
+                    <h2 class="footer-logo">
+                        <i class="fas fa-house-user"></i> SewaSini
+                    </h2>
+
+                    <p>Cari kos, lebih mudah bersama SewaSini!</p>
+
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+
                 </div>
 
-                <div class="col-md-6 text-md-end">
-                    <p class="mb-0">
-                        © 2026 SewaSini. All Rights Reserved.
+
+                <!-- NAVIGASI -->
+                <div class="col-lg-2 col-md-6 footer-navigation">
+
+                    <h6>Navigasi</h6>
+
+                    <a href="{{ $homeUrl }}">Beranda</a>
+
+                    <a href="{{ route('tentang.kami') }}">Tentang Kami</a>
+
+                    <a href="{{ route('kos.public') }}">Daftar Kos</a>
+
+                    <a href="{{ route('kontak') }}">Kontak</a>
+
+                </div>
+
+
+                <!-- KONTAK -->
+                <div class="col-lg-3 col-md-6 footer-contact">
+
+                    <h6>Kontak Kami</h6>
+
+                    <p>
+                        <i class="fas fa-envelope"></i>
+                        support@sewasini.id
                     </p>
+
+                    <p>
+                        <i class="fas fa-phone"></i>
+                        +62 812 3456 7890
+                    </p>
+
+                    <p>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Pekanbaru, Riau
+                    </p>
+
+                </div>
+
+
+                <!-- ILUSTRASI RUMAH -->
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="footer-illustration">
+
+                        <div class="footer-landscape">
+
+                            <div class="footer-sun"></div>
+
+                            <i class="fas fa-home footer-house"></i>
+
+                            <i class="fas fa-tree footer-tree tree-one"></i>
+                            <i class="fas fa-tree footer-tree tree-two"></i>
+
+                            <i class="fas fa-star footer-star star-one"></i>
+                            <i class="fas fa-star footer-star star-two"></i>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
+
         </div>
-    </footer>
+
+
+        <!-- COPYRIGHT -->
+        <div class="footer-copyright">
+            <p>© 2026 SewaSini. Semua hak dilindungi.</p>
+        </div>
+
+    </div>
+    <!-- FOOTER END -->
 
 
     <script src="{{ asset('assets/js/bootstrap.bundle.min.js') }}"></script>

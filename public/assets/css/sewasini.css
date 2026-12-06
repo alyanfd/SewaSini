@@ -9407,3 +9407,324 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* ======================================
+   ULASAN WEBSITE DI HOME PUBLIC
+====================================== */
+
+
+/* =====================================
+   FORM ULASAN WEBSITE - MENYESUAIKAN FIGMA
+===================================== */
+
+.public-review-form-wrapper {
+    width: 95% !important;
+    max-width: none !important;
+    height: 90px !important;
+    min-height: 90px !important;
+    margin: 34px auto 0 !important;
+    padding: 9px 20px !important;
+    box-sizing: border-box !important;
+
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 15px;
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.18);
+}
+
+.public-review-form {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.public-review-form-top {
+    height: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.public-review-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.public-review-user-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #75452F;
+    color: #ffffff;
+}
+
+.public-review-user strong {
+    display: block;
+    color: #75452F;
+    font-size: 12px;
+    line-height: 15px;
+}
+
+.public-review-user span {
+    display: block;
+    color: #888888;
+    font-size: 10px;
+    line-height: 13px;
+}
+
+.public-review-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.public-review-rating label {
+    margin: 0;
+    color: #75452F;
+    font-size: 11px;
+}
+
+.public-review-rating select {
+    height: 26px;
+    padding: 2px 8px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #75452F;
+    font-size: 11px;
+}
+
+.public-review-form-bottom {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.public-review-form-bottom textarea {
+    flex: 1;
+    width: 100%;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px;
+    resize: none;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: 1px solid #8FB99A;
+    border-radius: 7px;
+    outline: none;
+    font-size: 12px;
+}
+
+.public-review-form-bottom textarea:focus {
+    border-color: #75452F;
+}
+
+.public-review-submit {
+    height: 34px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 7px;
+    background: #75452F;
+    color: #ffffff;
+    font-size: 12px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.public-review-submit:hover {
+    background: #603923;
+    color: #ffffff;
+}
+
+/* Mengurangi ruang kosong sebelum footer */
+#ulasan {
+    padding-bottom: 50px !important;
+}
+
+#ulasan .public-review-form-wrapper {
+    margin-bottom: 0 !important;
+}
+/* Mengatur jarak bawah section ulasan */
+#ulasan {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 20px !important;
+    margin-bottom: 0 !important;
+}
+
+/* Menghilangkan padding bawah container dalam */
+#ulasan > .container {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Menghilangkan jarak tambahan setelah form */
+#ulasan .public-review-form-wrapper {
+    margin-bottom: 0 !important;
+}
+
+/* =====================================
+   PERBAIKAN WARNA LATAR HOME SEWASINI
+===================================== */
+
+/* Tentang Kami menggunakan latar putih */
+.about-section {
+    background-color: #ffffff !important;
+}
+
+/* Area Ulasan Penghuni menggunakan hijau muda */
+.sewasini-public-review {
+    background-color: #EAF3EC !important;
+}
+
+/* Card ulasan tetap putih */
+#ulasan .review-card {
+    background-color: #ffffff !important;
+}
+
+/* Form ulasan tetap putih */
+#ulasan .public-review-form-wrapper {
+    background-color: #ffffff !important;
+}
+
+/* =====================================
+   WARNA LATAR SECTION HOME SEWASINI
+===================================== */
+
+/* Tentang Kami: PUTIH */
+#tentang {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+}
+
+/* Ulasan Penghuni: HIJAU MUDA */
+#ulasan {
+    background: #eef4ef !important;
+    background-color: #eef4ef !important;
+}
+
+/* Card ulasan: PUTIH */
+#ulasan .review-card {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+}
+
+/* Form ulasan: PUTIH */
+#ulasan .public-review-form-wrapper {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+}
+.public-review-form-wrapper {
+    height: auto !important;
+    min-height: 90px !important;
+}
+
+.public-review-form {
+    height: auto;
+}
+
+.public-review-form-wrapper .alert {
+    padding: 8px 14px;
+    font-size: 13px;
+    margin-bottom: 8px !important;
+}
+/* =====================================
+   KOTAK LOGIN UNTUK TULIS ULASAN
+===================================== */
+
+/* Wrapper menyesuaikan isi, tidak dikunci 90px */
+.public-review-form-wrapper {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+.public-review-login {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 0;
+}
+
+.public-review-login-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.public-review-login-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: #EAF3EC;
+    color: #75452F;
+    font-size: 16px;
+}
+
+.public-review-login-info strong {
+    display: block;
+    color: #75452F;
+    font-size: 15px;
+    line-height: 20px;
+}
+
+.public-review-login-info span {
+    display: block;
+    color: #888888;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.public-review-login-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    background: #75452F;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+.public-review-login-btn:hover {
+    background: #603923;
+    color: #ffffff !important;
+}
+
+/* Tampilan HP: tumpuk ke bawah */
+@media (max-width: 575px) {
+    .public-review-login {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .public-review-login-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

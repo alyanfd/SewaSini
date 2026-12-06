@@ -464,70 +464,168 @@
     <!-- Tentang Kami End -->
 
 
+    
     <!-- Ulasan Penghuni Start -->
-    <div class="container-fluid py-5" id="ulasan">
-        <div class="container py-5">
+    <div class="container-fluid sewasini-public-review" id="ulasan">
+        <div class="container pt-5 pb-0">
 
             <div class="text-center mx-auto mb-5" style="max-width: 700px;">
                 <h5 class="sewasini-subtitle">Ulasan Penghuni</h5>
                 <h1 class="mb-3">Pengalaman Mereka Menemukan Kos</h1>
                 <p class="text-muted">
-                    Lihat pengalaman penghuni dalam menemukan tempat tinggal
-                    melalui SewaSini.
+                    Lihat pengalaman pengguna dalam menggunakan SewaSini.
                 </p>
             </div>
 
-            <div class="row g-4">
+            
+{{-- TIGA ULASAN CONTOH YANG SUDAH ADA --}}
+<div class="row g-4">
 
-                <div class="col-lg-4">
-                    <div class="review-card">
-                        <div class="review-stars">
-                            ★★★★★
-                        </div>
-                        <p>
-                            Informasi kos yang ditampilkan cukup jelas,
-                            sehingga saya lebih mudah membandingkan kos
-                            sebelum memilih tempat tinggal.
-                        </p>
-                        <h5>Nama Penghuni 1</h5>
-                        <span>Penghuni Kos</span>
+    <div class="col-lg-4">
+        <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>
+                Informasi kos yang ditampilkan cukup jelas,
+                sehingga saya lebih mudah membandingkan kos
+                sebelum memilih tempat tinggal.
+            </p>
+            <h5>Prabowo</h5>
+            <span>Penghuni Kos</span>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>
+                Saya terbantu dengan informasi lokasi,
+                harga, dan fasilitas kos yang tersedia.
+                Pencarian kos jadi lebih praktis.
+            </p>
+            <h5>Prabowo</h5>
+            <span>Penghuni Kos</span>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>
+                Adanya  web ini saya jadi mudah mendapatkan calon penyewa. luar biasaaa!!!.
+            </p>
+            <h5>Alya Nailatul F.</h5>
+            <span>Pemilik Kos</span>
+        </div>
+    </div>
+
+</div>
+
+
+
+{{-- FORM KIRIM ULASAN WEBSITE --}}
+<div class="public-review-form-wrapper" id="form-ulasan-website">
+
+    @if(session('success_ulasan'))
+        <div class="alert alert-success mb-2">
+            {{ session('success_ulasan') }}
+        </div>
+    @endif
+
+    @if($errors->any())
+        <div class="alert alert-danger mb-2">
+            <ul class="mb-0">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    @auth
+        <form action="{{ route('ulasan.website.store') }}"
+              method="POST"
+              class="public-review-form">
+
+            @csrf
+
+            <div class="public-review-form-top">
+
+                <div class="public-review-user">
+                    <div class="public-review-user-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+
+                    <div>
+                        <strong>{{ auth()->user()->name }}</strong>
+                        <span>Bagikan pengalamanmu di SewaSini</span>
                     </div>
                 </div>
 
-                <div class="col-lg-4">
-                    <div class="review-card">
-                        <div class="review-stars">
-                            ★★★★★
-                        </div>
-                        <p>
-                            Saya terbantu dengan informasi lokasi,
-                            harga, dan fasilitas kos yang tersedia.
-                            Pencarian kos jadi lebih praktis.
-                        </p>
-                        <h5>Nama Penghuni 2</h5>
-                        <span>Penghuni Kos</span>
-                    </div>
-                </div>
+                <div class="public-review-rating">
+                    <label for="rating-website">Rating</label>
 
-                <div class="col-lg-4">
-                    <div class="review-card">
-                        <div class="review-stars">
-                            ★★★★★
-                        </div>
-                        <p>
-                            Adanya ulasan dari penghuni lain membantu
-                            saya mendapatkan gambaran mengenai kos
-                            sebelum memutuskan untuk menyewa.
-                        </p>
-                        <h5>Nama Penghuni 3</h5>
-                        <span>Penghuni Kos</span>
-                    </div>
+                    <select name="rating" id="rating-website" required>
+                        <option value="">Pilih</option>
+                        @for($i = 5; $i >= 1; $i--)
+                            <option value="{{ $i }}"
+                                {{ old('rating') == $i ? 'selected' : '' }}>
+                                {{ $i }} Bintang
+                            </option>
+                        @endfor
+                    </select>
                 </div>
 
             </div>
+
+            <div class="public-review-form-bottom">
+
+                <textarea
+                    name="komentar"
+                    rows="1"
+                    maxlength="1000"
+                    placeholder="Tulis ulasanmu tentang SewaSini..."
+                    required>{{ old('komentar') }}</textarea>
+
+                <button type="submit" class="public-review-submit">
+                    <i class="fas fa-paper-plane"></i>
+                    Kirim
+                </button>
+
+            </div>
+
+        </form>
+
+    @else
+
+    <div class="public-review-login">
+
+        <div class="public-review-login-info">
+            <div class="public-review-login-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+
+            <div>
+                <strong>Ingin membagikan pengalamanmu?</strong>
+                <span>Login terlebih dahulu untuk menulis ulasan tentang SewaSini.</span>
+            </div>
         </div>
+
+        <a href="{{ route('login') }}" class="public-review-login-btn">
+            <i class="fas fa-sign-in-alt"></i>
+            Login Sekarang
+        </a>
+
     </div>
-    <!-- Ulasan Penghuni End -->
+
+@endauth
+
+</div>
+
+</div>
+</div>
+<!-- Ulasan Penghuni End -->
+
+
 
 
     <!-- Footer SewaSini Start -->

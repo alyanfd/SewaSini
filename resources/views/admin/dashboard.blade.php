@@ -31,32 +31,34 @@
                 <span>Dashboard</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('admin.kos.index') }}">
                 <i class="fas fa-building"></i>
                 <span>Kelola Kos</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('admin.pengguna.index') }}">
                 <i class="fas fa-users"></i>
                 <span>Kelola Pengguna</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('admin.ulasan.index') }}">
                 <i class="fas fa-star"></i>
                 <span>Ulasan</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('admin.pengajuan.index') }}">
                 <i class="fas fa-file-alt"></i>
                 <span>Pengajuan Sewa</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('admin.pembayaran.index') }}"
+                class="{{ request()->routeIs('admin.pembayaran.*') ? 'active' : '' }}">
                 <i class="fas fa-wallet"></i>
                 <span>Pembayaran</span>
             </a>
 
-            <a href="#">
+            <a href="{{ route('admin.laporan.index') }}"
+                class="{{ request()->routeIs('admin.laporan.*') ? 'active' : '' }}">
                 <i class="fas fa-chart-bar"></i>
                 <span>Laporan</span>
             </a>

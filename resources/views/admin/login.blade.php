@@ -89,10 +89,9 @@
 
         </form>
 
-        <div class="admin-auth-footer">
-            Belum punya akun admin?
-            <span>Hubungi administrator.</span>
-        </div>
+        <p class="admin-login-note">
+            Halaman ini khusus untuk administrator SewaSini.
+        </p>
 
         <div class="admin-cookie-notice">
             <i class="fas fa-cookie-bite"></i>

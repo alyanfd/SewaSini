@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -28,8 +29,10 @@
 
 <body>
 
+    {{-- DATA DEFAULT ULASAN WEBSITE --}}
     @php
         $user = auth()->user();
+        $ulasanWebsite = $ulasanWebsite ?? collect();
 
         if ($user && $user->jenis_akun === 'pemilik') {
             $homeUrl = route('home.pemilik');
@@ -221,19 +224,17 @@
 
                     </div>
                 </div>
-                
+
                 <!-- Bagian Kanan: Foto Kos -->
                 <div class="col-lg-5">
                     <div class="hero-photo-wrapper">
 
-                        <!-- Foto Kos -->
                         <img
                             src="{{ asset('assets/img/kos-1.png') }}"
                             alt="Foto Kos SewaSini"
                             class="hero-photo"
                         >
 
-                        <!-- Kartu Informasi yang Menimpa Foto -->
                         <div class="hero-info-card">
                             <i class="fas fa-map-marker-alt"></i>
 
@@ -449,19 +450,20 @@
     <!-- TENTANG KAMI END -->
 
 
-    <!-- ULASAN PENGHUNI -->
-    <div class="container-fluid py-5" id="ulasan">
-        <div class="container py-5">
+    <!-- ULASAN PENGHUNI START -->
+    <div class="container-fluid sewasini-public-review" id="ulasan">
+        <div class="container pt-5 pb-0">
 
             <div class="text-center mx-auto mb-5" style="max-width: 700px;">
                 <h5 class="sewasini-subtitle">Ulasan Penghuni</h5>
                 <h1 class="mb-3">Pengalaman Mereka Menemukan Kos</h1>
                 <p class="text-muted">
-                    Lihat pengalaman penghuni dalam menemukan tempat tinggal
-                    melalui SewaSini.
+                    Lihat pengalaman pengguna dalam menggunakan SewaSini.
                 </p>
             </div>
 
+
+            {{-- TIGA ULASAN CONTOH --}}
             <div class="row g-4">
 
                 <div class="col-lg-4">
@@ -505,12 +507,114 @@
 
             </div>
 
+
+            {{-- FORM KIRIM ULASAN WEBSITE --}}
+            <div class="public-review-form-wrapper" id="form-ulasan-website">
+
+                @if(session('success_ulasan'))
+                    <div class="alert alert-success mb-2">
+                        {{ session('success_ulasan') }}
+                    </div>
+                @endif
+
+                @if($errors->any())
+                    <div class="alert alert-danger mb-2">
+                        <ul class="mb-0">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                @auth
+                    <form action="{{ route('ulasan.website.store') }}"
+                          method="POST"
+                          class="public-review-form">
+
+                        @csrf
+
+                        <div class="public-review-form-top">
+
+                            <div class="public-review-user">
+                                <div class="public-review-user-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+
+                                <div>
+                                    <strong>{{ auth()->user()->name }}</strong>
+                                    <span>Bagikan pengalamanmu di SewaSini</span>
+                                </div>
+                            </div>
+
+                            <div class="public-review-rating">
+                                <label for="rating-website">Rating</label>
+
+                                <select name="rating" id="rating-website" required>
+                                    <option value="">Pilih</option>
+
+                                    @for($i = 5; $i >= 1; $i--)
+                                        <option value="{{ $i }}"
+                                            {{ old('rating') == $i ? 'selected' : '' }}>
+                                            {{ $i }} Bintang
+                                        </option>
+                                    @endfor
+
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="public-review-form-bottom">
+
+                            <textarea
+                                name="komentar"
+                                rows="1"
+                                maxlength="1000"
+                                placeholder="Tulis ulasanmu tentang SewaSini..."
+                                required>{{ old('komentar') }}</textarea>
+
+                            <button type="submit" class="public-review-submit">
+                                <i class="fas fa-paper-plane"></i>
+                                Kirim
+                            </button>
+
+                        </div>
+
+                    </form>
+
+               @else
+
+                    <div class="public-review-login">
+
+                        <div class="public-review-login-info">
+                            <div class="public-review-login-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+
+                            <div>
+                                <strong>Ingin membagikan pengalamanmu?</strong>
+                                <span>Login terlebih dahulu untuk menulis ulasan tentang SewaSini.</span>
+                            </div>
+                        </div>
+
+                        <a href="{{ route('login') }}" class="public-review-login-btn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Login Sekarang
+                        </a>
+
+                    </div>
+
+                @endauth
+
+            </div>
+
         </div>
     </div>
     <!-- ULASAN PENGHUNI END -->
 
 
-    <!-- Footer SewaSini Start -->
+    <!-- FOOTER SEWASINI START -->
     <div class="container-fluid sewasini-footer" id="kontak">
         <div class="container">
             <div class="row footer-main align-items-center">
@@ -582,7 +686,7 @@
             <p>© 2026 SewaSini. Semua hak dilindungi.</p>
         </div>
     </div>
-    <!-- Footer SewaSini End -->
+    <!-- FOOTER SEWASINI END -->
 
 
     <!-- Back to Top -->

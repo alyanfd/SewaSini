@@ -57,12 +57,57 @@ public function daftar()
 }
 
     // Menampilkan detail kos
-    public function show($id)
-    {
-        $kos = Kos::findOrFail($id);
 
-        return view('detail-kos', compact('kos'));
+    
+public function show($id)
+{
+    $kos = Kos::findOrFail($id);
+
+    $ulasan = \App\Models\Ulasan::with('penyewa')
+        ->where('kos_id', $kos->id)
+        ->latest()
+        ->get();
+
+    $jumlahUlasan = $ulasan->count();
+
+    $rating = $jumlahUlasan > 0
+        ? $ulasan->avg('rating')
+        : 0;
+
+    $sudahMengulas = false;
+    $bolehMengulas = false;
+
+    if (Auth::check() && Auth::user()->jenis_akun === 'penyewa') {
+        $sudahMengulas = \App\Models\Ulasan::where('kos_id', $kos->id)
+            ->where('user_id', Auth::id())
+            ->exists();
+
+        $bolehMengulas = \App\Models\PengajuanSewa::where('user_id', Auth::id())
+            ->where('kos_id', $kos->id)
+            ->where('status', 'disetujui')
+            ->whereDate('tanggal_mulai', '<=', now()->toDateString())
+            ->exists() && !$sudahMengulas;
     }
+
+    // Menentukan tujuan tombol Home
+    if (Auth::check() && Auth::user()->jenis_akun === 'pemilik') {
+        $homeUrl = url('/home-pemilik');
+    } else {
+        $homeUrl = url('/');
+    }
+
+    return view('detail-kos', compact(
+        'kos',
+        'ulasan',
+        'jumlahUlasan',
+        'rating',
+        'sudahMengulas',
+        'bolehMengulas',
+        'homeUrl'
+    ));
+}
+
+
 
     // Menyimpan pendaftaran kos
     public function store(Request $request)

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\PengajuanSewa;
 use App\Models\Kos;
+use App\Models\Ulasan;
 use Illuminate\Support\Facades\Auth;
 
 class PemilikDashboardController extends Controller
@@ -13,15 +14,42 @@ class PemilikDashboardController extends Controller
         // Mengambil akun yang sedang login
         $user = Auth::user();
 
-        // Pastikan akun yang masuk adalah pemilik kos
+        // Memastikan akun yang masuk adalah pemilik kos
         abort_unless($user && $user->jenis_akun === 'pemilik', 403);
 
-        // Mengambil seluruh kos milik pemilik yang sedang login
-        $kos = Kos::where('user_id', $user->id)
-                    ->latest()
-                    ->get();
+        // ==========================================
+        // DATA ULASAN
+        // ==========================================
 
-        // Ringkasan data kos
+        // Mengambil ulasan dari seluruh kos milik pemilik
+        $queryUlasan = Ulasan::with(['penyewa', 'kos'])
+            ->whereHas('kos', function ($query) use ($user) {
+                $query->where('user_id', $user->id);
+            });
+
+        // Mengambil 5 ulasan terbaru
+        $ulasanTerbaru = (clone $queryUlasan)
+            ->latest()
+            ->take(5)
+            ->get();
+
+        // Menghitung jumlah seluruh ulasan
+        $jumlahUlasan = (clone $queryUlasan)->count();
+
+        // Menghitung rata-rata rating
+        $ratingRataRata = (clone $queryUlasan)->avg('rating') ?? 0;
+
+
+        // ==========================================
+        // DATA KOS MILIK PEMILIK
+        // ==========================================
+
+        // Mengambil seluruh kos milik pemilik yang login
+        $kos = Kos::where('user_id', $user->id)
+            ->latest()
+            ->get();
+
+        // Menghitung ringkasan data kos
         $totalKos = $kos->count();
 
         $totalKamar = $kos->sum('jumlah_kamar');
@@ -31,7 +59,11 @@ class PemilikDashboardController extends Controller
         $kamarTerisi = max(0, $totalKamar - $kamarTersedia);
 
 
-        // Mengambil 5 pengajuan terbaru dari seluruh kos milik pemilik
+        // ==========================================
+        // DATA PENGAJUAN SEWA
+        // ==========================================
+
+        // Mengambil 5 pengajuan terbaru dari seluruh kos
         $pengajuanTerbaru = PengajuanSewa::with(['user', 'kos'])
             ->whereHas('kos', function ($query) use ($user) {
                 $query->where('user_id', $user->id);
@@ -40,7 +72,7 @@ class PemilikDashboardController extends Controller
             ->take(5)
             ->get();
 
-        // Menghitung seluruh pengajuan yang masih menunggu
+        // Menghitung pengajuan yang masih menunggu
         $jumlahPengajuanMenunggu = PengajuanSewa::where('status', 'menunggu')
             ->whereHas('kos', function ($query) use ($user) {
                 $query->where('user_id', $user->id);
@@ -48,17 +80,18 @@ class PemilikDashboardController extends Controller
             ->count();
 
 
-        // Data pendapatan sementara
+        // ==========================================
+        // DATA PENDAPATAN
+        // ==========================================
+
+        // Pendapatan sementara
         $pendapatanBulanIni = 0;
 
 
-        // Data ulasan sementara
-        $ulasanTerbaru = collect();
-        $ratingRataRata = 0;
-        $jumlahUlasan = 0;
+        // ==========================================
+        // MENGIRIM DATA KE DASHBOARD
+        // ==========================================
 
-
-        // Mengirim data ke halaman dashboard pemilik
         return view('dashboard-pemilik', compact(
             'user',
             'kos',

@@ -1029,37 +1029,44 @@
 
                     </div>
 
-                    @if(isset($ulasanTerbaru) && $ulasanTerbaru->count() > 0)
+                    
+@if(isset($ulasanTerbaru) && $ulasanTerbaru->count() > 0)
 
-                        @foreach($ulasanTerbaru as $ulasan)
+    @foreach($ulasanTerbaru as $ulasan)
 
-                            <div class="review-item">
+        <div class="review-item">
 
-                                <h6>
-                                    {{ $ulasan->nama_penyewa ?? 'Penghuni' }}
-                                    <span class="review-stars">★★★★★</span>
-                                </h6>
+            <h6>
+                {{ $ulasan->penyewa->name ?? 'Penghuni' }}
 
-                                <p>
-                                    "{{ $ulasan->komentar ?? 'Belum ada komentar.' }}"
-                                </p>
+                <span class="review-stars">
+                    {{ str_repeat('★', (int) $ulasan->rating) }}{{ str_repeat('☆', 5 - (int) $ulasan->rating) }}
+                </span>
+            </h6>
 
-                                <small>
-                                    {{ $ulasan->nama_kos ?? 'Kos' }}
-                                </small>
+            <p>
+                "{{ $ulasan->komentar }}"
+            </p>
 
-                            </div>
+            <small>
+                {{ $ulasan->kos->nama_kos ?? 'Kos' }}
+                &bull;
+                {{ $ulasan->created_at?->format('d M Y') }}
+            </small>
 
-                        @endforeach
+        </div>
 
-                    @else
+    @endforeach
 
-                        <div class="empty-message">
-                            <i class="far fa-comment-dots"></i>
-                            Belum ada ulasan terbaru.
-                        </div>
+@else
 
-                    @endif
+    <div class="empty-message">
+        <i class="far fa-comment-dots"></i>
+        Belum ada ulasan terbaru.
+    </div>
+
+@endif
+
 
                 </div>
 

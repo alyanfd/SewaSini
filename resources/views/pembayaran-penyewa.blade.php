@@ -73,10 +73,10 @@
 
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit" class="tenant-logout">
-                    <i class="fas fa-right-from-bracket"></i>
-                    Keluar
-                </button>
+                <a href="{{ route('home.public') }}" class="tenant-logout-button">
+                    <i class="fas fa-home"></i>
+                    <span>Kembali ke Home</span>
+                </a>
             </form>
         </div>
 
