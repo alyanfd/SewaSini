@@ -216,37 +216,37 @@
 
                 </div>
 
-                @if ($item->status === 'menunggu')
-                    <hr>
+               @if ($item->status === 'menunggu')
+    <hr>
 
-                    <div class="d-flex justify-content-end gap-2 flex-wrap">
+    <div class="pengajuan-actions">
 
-                        <form action="{{ route('pengajuan.tolak', $item->id) }}"
-                              method="POST"
-                              onsubmit="return confirm('Apakah Anda yakin ingin menolak pengajuan ini?')">
-                            @csrf
-                            @method('PATCH')
+        <form action="{{ route('pengajuan.tolak', $item->id) }}"
+              method="P OST"
+              onsubmit="return confirm('Apakah Anda yakin ingin menolak pengajuan ini?')">
+            @csrf
+            @method('PATCH')
 
-                            <button type="submit" class="btn btn-outline-danger px-4">
-                                <i class="fas fa-times me-1"></i>
-                                Tolak
-                            </button>
-                        </form>
+            <button type="submit" class="btn-aksi-pengajuan tolak">
+                <i class="fas fa-times"></i>
+                Tolak
+            </button>
+        </form>
 
-                        <form action="{{ route('pengajuan.setujui', $item->id) }}"
-                              method="POST"
-                              onsubmit="return confirm('Apakah Anda yakin ingin menyetujui pengajuan ini?')">
-                            @csrf
-                            @method('PATCH')
+        <form action="{{ route('pengajuan.setujui', $item->id) }}"
+              method="POST"
+              onsubmit="return confirm('Apakah Anda yakin ingin menyetujui pengajuan ini?')">
+            @csrf
+            @method('PATCH')
 
-                            <button type="submit" class="btn btn-choco px-4">
-                                <i class="fas fa-check me-1"></i>
-                                Setujui
-                            </button>
-                        </form>
+            <button type="submit" class="btn-aksi-pengajuan setujui">
+                <i class="fas fa-check"></i>
+                Setujui
+            </button>
+        </form>
 
-                    </div>
-                @endif
+    </div>
+@endif
 
             </div>
 
