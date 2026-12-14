@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -51,12 +50,15 @@
                 <i class="fas fa-building"></i>
                 <span>Kelola Kos</span>
             </a>
+
             <a href="{{ route('pengajuan.pemilik') }}"
-            class="kelola-link {{ request()->routeIs('pengajuan.pemilik') ? 'active' : '' }}">
+               class="kelola-link {{ request()->routeIs('pengajuan.pemilik') ? 'active' : '' }}">
                 <i class="fas fa-file-alt"></i>
                 <span>Pengajuan Sewa</span>
             </a>
-            <a href="{{ route('ulasan.pemilik') }}" class="owner-menu-link">
+
+            <a href="{{ route('ulasan.pemilik') }}"
+               class="kelola-link {{ request()->routeIs('ulasan.pemilik') ? 'active' : '' }}">
                 <i class="fas fa-star"></i>
                 <span>Ulasan</span>
             </a>
@@ -177,7 +179,7 @@
                 <div class="kelola-list-info">
                     <div>
                         <h5>Daftar Kos Terdaftar</h5>
-                        <p>Anda memiliki {{ $kos->count() }} kos terdaftar.</p>
+                        <p>Anda memiliki {{ $kos->count() }} kos terdaftar. Klik kartu untuk mengedit informasi kos.</p>
                     </div>
                 </div>
 
@@ -187,70 +189,80 @@
 
                     @foreach ($kos as $item)
 
-                        <div class="kelola-kos-card">
+                        <a href="{{ route('kos.edit', $item->id) }}"
+                           class="kelola-kos-card-link"
+                           title="Edit {{ $item->nama_kos }}">
 
-                            <!-- FOTO KOS -->
-                            <div class="kelola-kos-image">
+                            <div class="kelola-kos-card">
 
-                                @if (!empty($item->foto) && count($item->foto) > 0)
+                                <!-- FOTO KOS -->
+                                <div class="kelola-kos-image">
 
-                                    <img src="{{ asset('storage/' . $item->foto[0]) }}"
-                                         alt="{{ $item->nama_kos }}">
+                                    @if (!empty($item->foto) && count($item->foto) > 0)
 
-                                @else
+                                        <img src="{{ asset('storage/' . $item->foto[0]) }}"
+                                             alt="{{ $item->nama_kos }}">
 
-                                    <div class="kelola-no-image">
-                                        <i class="fas fa-house"></i>
-                                        <span>Foto kos</span>
-                                    </div>
+                                    @else
 
-                                @endif
+                                        <div class="kelola-no-image">
+                                            <i class="fas fa-home"></i>
+                                            <span>Foto kos</span>
+                                        </div>
 
-                            </div>
+                                    @endif
+
+                                    <span class="kelola-kos-edit-badge">
+                                        <i class="fas fa-pen"></i> Edit
+                                    </span>
+
+                                </div>
 
 
-                            <!-- INFORMASI KOS -->
-                            <div class="kelola-kos-info">
+                                <!-- INFORMASI KOS -->
+                                <div class="kelola-kos-info">
 
-                                <h5>{{ strtoupper($item->nama_kos) }}</h5>
+                                    <h5>{{ strtoupper($item->nama_kos) }}</h5>
 
-                                <p class="kelola-kos-category">
-                                    {{ ucfirst($item->kategori) }}
-                                    •
-                                    {{ $item->kamar_tersedia }} Kamar Tersedia
-                                </p>
+                                    <p class="kelola-kos-category">
+                                        {{ ucfirst($item->kategori) }}
+                                        •
+                                        {{ $item->kamar_tersedia }} Kamar Tersedia
+                                    </p>
 
-                                <p class="kelola-kos-location">
-                                    {{ $item->lokasi }}
-                                </p>
+                                    <p class="kelola-kos-location">
+                                        {{ $item->lokasi }}
+                                    </p>
 
-                                <div class="kelola-kos-bottom">
+                                    <div class="kelola-kos-bottom">
 
-                                    <h4>
-                                        Rp{{ number_format($item->harga, 0, ',', '.') }}
+                                        <h4>
+                                            Rp{{ number_format($item->harga, 0, ',', '.') }}
 
-                                        <small>
-                                            /{{ $item->periode_sewa == 'bulanan' ? 'bulan' : 'tahun' }}
-                                        </small>
-                                    </h4>
+                                            <small>
+                                                /{{ $item->periode_sewa == 'bulanan' ? 'bulan' : 'tahun' }}
+                                            </small>
+                                        </h4>
 
-                                    <div class="kelola-kos-meta">
-                                        <span>
-                                            <i class="fas fa-door-open"></i>
-                                            {{ $item->jumlah_kamar }} kamar
-                                        </span>
+                                        <div class="kelola-kos-meta">
+                                            <span>
+                                                <i class="fas fa-door-open"></i>
+                                                {{ $item->jumlah_kamar }} kamar
+                                            </span>
 
-                                        <span>
-                                            <i class="fas fa-images"></i>
-                                            {{ count($item->foto ?? []) }} foto
-                                        </span>
+                                            <span>
+                                                <i class="fas fa-images"></i>
+                                                {{ count($item->foto ?? []) }} foto
+                                            </span>
+                                        </div>
+
                                     </div>
 
                                 </div>
 
                             </div>
 
-                        </div>
+                        </a>
 
                     @endforeach
 
@@ -564,11 +576,11 @@
                 jumlahFoto.textContent = '';
             }
 
-            files.forEach(function(file) {
+            files.forEach(function (file) {
 
                 const reader = new FileReader();
 
-                reader.onload = function(event) {
+                reader.onload = function (event) {
 
                     const kolom = document.createElement('div');
                     kolom.className = 'col-6 col-md-4 col-lg-2';

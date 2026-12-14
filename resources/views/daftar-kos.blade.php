@@ -66,7 +66,7 @@
     </div>
     <!-- NAVBAR END -->
 
-
+<div class="daftar-hero-wrapper">
     <!-- HERO -->
     <section class="daftar-hero">
         <div class="container text-center">
@@ -159,7 +159,7 @@
     </section>
     <!-- PENCARIAN END -->
 
-
+</div>
     <!-- HASIL PENCARIAN -->
     <main class="daftar-listing-section">
         <div class="container">

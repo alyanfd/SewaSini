@@ -9837,3 +9837,97 @@ body {
     background: #dc3545;
     color: #FFFFFF;
 }
+
+/* ===== HERO BACKGROUND FOTO KOS ===== */
+.daftar-hero-wrapper {
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(232, 243, 236, 0.90) 0%,
+      rgba(200, 225, 210, 0.78) 55%,
+      rgba(143, 185, 154, 0.70) 100%
+    ),
+    url('../img/latarKos.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.daftar-hero,
+.daftar-search-section {
+  background: transparent !important;
+}
+.daftar-hero h1 {
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.7);
+}
+
+.daftar-hero h1 span {
+  color: #5E9A72 !important;
+  -webkit-text-stroke: 0.5px rgba(46, 90, 60, 0.6);
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.85) !important;
+}
+
+.daftar-hero p {
+  color: #4a4a4a !important;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+}
+/* ===== SIDEBAR PEMILIK TETAP DI LAYAR (SEMUA HALAMAN) ===== */
+html body .kelola-layout > .kelola-sidebar,
+html body .dashboard-pemilik > .sidebar-pemilik,
+html body aside.kelola-sidebar,
+html body aside.sidebar-pemilik,
+.kelola-sidebar,
+.sidebar-pemilik {
+    position: sticky !important;
+    top: 0 !important;
+    height: 100vh !important;
+    min-height: 0 !important;
+    align-self: flex-start !important;
+    overflow-y: auto !important;
+}
+
+/* Pastikan pembungkus layout tidak memotong sticky */
+.kelola-layout,
+.dashboard-pemilik {
+    align-items: flex-start !important;
+    overflow: visible !important;
+}
+/* ===== CARD KELOLA KOS BISA DIKLIK ===== */
+.kelola-kos-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.kelola-kos-card-link:hover {
+    color: inherit;
+}
+
+.kelola-kos-card-link .kelola-kos-card {
+    cursor: pointer;
+}
+
+.kelola-kos-image {
+    position: relative;
+}
+
+.kelola-kos-edit-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #75452F;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.kelola-kos-card-link:hover .kelola-kos-edit-badge {
+    opacity: 1;
+}

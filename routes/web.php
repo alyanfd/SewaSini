@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Models\Kos;
@@ -187,6 +186,28 @@ Route::middleware('auth')->group(function () {
         KosController::class,
         'store'
     ])->name('kos.store');
+
+
+    // FORM EDIT KOS (dibuka saat card kos diklik)
+    Route::get('/kelola-kos/{kos}/edit', [
+        KosController::class,
+        'edit'
+    ])->name('kos.edit');
+
+
+    // SIMPAN PERUBAHAN KOS
+    Route::put('/kelola-kos/{kos}', [
+        KosController::class,
+        'update'
+    ])->name('kos.update');
+
+
+    // PENGAMAN: jika masih ada kode lama yang memanggil route('kelola.kos'),
+    // arahkan ke halaman Kelola Kos. Boleh dihapus setelah semua
+    // 'kelola.kos' di project diganti menjadi 'kos.index'.
+    Route::get('/kelola-kos', function () {
+        return redirect()->route('kos.index');
+    })->name('kelola.kos');
 
 
     // ----------------------------------------------
